@@ -324,14 +324,14 @@ pb:'Over 32°C or a fire ban? Cut the run to Bushrangers Bay and back from the l
 {t:'7:00 pm',n:'Home, easy dinner with Aimee',b:'Takeaway or leftovers.',w:ALL}],
 pb:'Heatwave or fire ban? Swap with a bay beach day close to home.'},
 {id:'wed-23',sl:['Arvo',"Afternoon. As in, 'carols this arvo'."],d:'Wed 23',t:'City day & carols',s:'A slow start, laneways, Christmas windows and Thai in the city, a breather, then carols at the Music Bowl.',stops:[
-{t:'5:15 am',n:'Run club, Olivers Hill (optional)',b:'Until 6:30. Easy to skip after Monday and the Prom.',w:['ben','sara'],g:['run']},
+{t:'5:15 am',n:'Run club, Olivers Hill (optional)',b:'Until 6:30. Easy to skip after Monday and the Prom.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'10:00 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAY},
 {t:'11:00 am',n:'Degraves St + Hosier Lane',b:'Coffee in the laneways and street art.',w:DAY},
 {t:'11:45 am',n:'Myer Christmas windows, Bourke St',b:'A Melbourne tradition, and the kids\' favourite.',w:DAY},
-{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Proper Thai, which Sara says she can\'t really get in the US.',w:DAY,g:['book']},
+{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Our pick: proper Thai, the kind that\'s hard to find in the US.',w:DAY,g:['book']},
 {t:'2:00 pm',n:'Shade break, Royal Botanic Gardens',b:'Picnic rug under a tree. Kids rest before a late one.',w:DAY},
-{t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Hats, sunscreen, water. Aimee joins after work if she can.',w:ALL},
-{t:'Evening',n:'Train home',b:'Tired kids, happy adults.',w:ALL}],
+{t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Hats, sunscreen, water.',w:DAY},
+{t:'Evening',n:'Train home',b:'Tired kids, happy adults.',w:DAY}],
 pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the Music Bowl.'},
 {id:'thu-24',sl:['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],d:'Thu 24',t:'Christmas Eve',s:'The kids head into the city for Elf with Nanny and Poppy. Sally and Sara get a free day, and everyone is home for the Santa run.',stops:[
 {t:'Morning',n:'Kids to Elf the Musical with Nanny and Poppy',b:'A big day in the city.',w:['kids','nanny','poppy']},
@@ -343,14 +343,14 @@ pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the 
 {t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
 {t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
 pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'},
-{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a Christmas run, a swim, seafood and backyard cricket.',stops:[
+{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a Christmas run, a swim, seafood and a lazy arvo.',stops:[
 {t:'Dawn',n:'Presents',b:'Kids up at sparrow\'s fart, no doubt.',w:CORE},
-{t:'7:00 am',n:'Christmas morning run club, Olivers Hill',b:'Time TBC. Santa hats encouraged.',w:['ben','sara'],g:['run']},
+{t:'7:00 am',n:'Christmas morning run club, Olivers Hill',b:'Time TBC. Santa hats encouraged.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'10:00 am',n:'Christmas morning swim',b:'Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
 {t:'1:00 pm',n:'Christmas lunch',b:'Prawns, cold meats, salads, pavlova.',w:ALL},
-{t:'Afternoon',n:'Backyard cricket',b:'Sara learns the rules, roughly. Poppy umpires.',w:ALL},
+{t:'Afternoon',n:'Lazy arvo in the backyard',b:'Sprinkler for the kids, naps for the adults, leftovers on rotation.',w:ALL},
 {t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
-pb:'Too hot? Swap the afternoon cricket for the sprinkler and an ice-block run.'},
+pb:'Scorcher? Skip the swim at the beach, set up the sprinkler and do an ice-block run.'},
 {id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Boxing Day recovery',s:'Nothing before lunch. Lazy beach in the arvo, an early farewell BBQ, then roos by lantern light, when they\'re actually awake.',stops:[
 {t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties and cold pav. Boxing Day Test on the telly.',w:CORE},
 {t:'2:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
@@ -444,7 +444,7 @@ ${[[-96,176],[96,176],[0,198],[-48,186],[48,186]].map(([x,y],i)=>`<path d="M${x}
 <rect x="360" y="296" width="190" height="16" rx="3" fill="#fff"/><path d="M360 312 l10 24 h170 l10 -24" fill="#f4f1ea"/><path d="M380 336 v34 M530 336 v34" stroke="#8a6a4a" stroke-width="6"/>
 <path d="M392 296 Q414 264 436 296Z" fill="#fffdf7"/>${[[400,284],[410,276],[422,278],[430,286],[414,288]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${i%2?'#d72638':'#7bbf3a'}"/>`).join('')}
 <ellipse cx="490" cy="294" rx="40" ry="8" fill="#1e88e5"/>${[466,480,494,508].map(x=>`<path d="M${x} 292 q7 -12 14 0" stroke="#ff7a45" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
-<g transform="translate(80 300)"><path d="M0 0 v50 M12 0 v50 M24 0 v50" stroke="#f4e3c3" stroke-width="5"/><path d="M-2 -2 h14 M12 -2 h14" stroke="#e9cf9f" stroke-width="4"/><path d="M50 56 L90 -4" stroke="#e7c48a" stroke-width="10" stroke-linecap="round"/><circle cx="104" cy="58" r="6" fill="#c8102e"/></g>`,'An Aussie backyard on Christmas Day: a Hills Hoist clothesline wearing tinsel and a Santa hat, a table with pavlova and a platter of prawns, and backyard cricket stumps on the lawn'),
+<g transform="translate(110 340)"><rect x="-10" y="6" width="20" height="8" rx="3" fill="#2a7048"/><g fill="none" stroke="#8fd3f4" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M0 6 Q-30 -30 -60 10"/><path d="M0 6 Q-10 -40 -24 0"/><path d="M0 6 Q14 -40 30 2"/><path d="M0 6 Q34 -28 64 12"/></g><circle cx="-60" cy="12" r="2.5" fill="#bfe8fb"/><circle cx="-24" cy="2" r="2.5" fill="#bfe8fb"/><circle cx="30" cy="4" r="2.5" fill="#bfe8fb"/><circle cx="64" cy="14" r="2.5" fill="#bfe8fb"/><circle cx="-44" cy="-14" r="2.5" fill="#bfe8fb"/><circle cx="48" cy="-10" r="2.5" fill="#bfe8fb"/></g>`,'An Aussie backyard on Christmas Day: a Hills Hoist clothesline wearing tinsel and a Santa hat, a table with pavlova and a platter of prawns, and a sprinkler on the lawn'),
 'sat-26':card(`<rect width="640" height="400" fill="url(#pNight)"/>${stars(40,180,5)}<circle cx="110" cy="70" r="24" fill="#fff6c8"/>
 ${gum(520,330,1.5,'#183b29','#12301f','#4a5466')}${gum(120,360,1.2,'#1c4530','#163a28','#4a5466')}
 <g transform="translate(470 168)"><ellipse cx="0" cy="20" rx="26" ry="30" fill="#9aa3ab"/><circle cx="0" cy="-14" r="20" fill="#a9b2ba"/><circle cx="-20" cy="-24" r="11" fill="#a9b2ba"/><circle cx="20" cy="-24" r="11" fill="#a9b2ba"/><circle cx="-20" cy="-24" r="6" fill="#e9dfe8"/><circle cx="20" cy="-24" r="6" fill="#e9dfe8"/><ellipse cx="0" cy="-8" rx="7" ry="9" fill="#2b2b2b"/><path d="M-11 -18 q4 3 8 0 M3 -18 q4 3 8 0" stroke="#2b2b2b" stroke-width="2" fill="none"/><path d="M-6 -30 Q-2 -54 18 -50 Q24 -46 20 -40 L14 -32Z" fill="#e63b2e"/><circle cx="21" cy="-40" r="4" fill="#fff"/><path d="M-10 -30 Q4 -36 16 -32" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 10 q14 0 22 -8" stroke="#9aa3ab" stroke-width="9" stroke-linecap="round" fill="none"/></g>
