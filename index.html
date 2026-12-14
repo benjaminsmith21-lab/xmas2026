@@ -300,9 +300,10 @@ const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids',nanny:'Na
 const PC={sara:'#ff4f3a',ben:'#0a5c8a',sally:'#2f9e6e',aimee:'#8e5bb5',kids:'#e0a800',nanny:'#e67e22',poppy:'#6d4c41'};
 const CORE=['sara','ben','sally','aimee','kids'],NP=['nanny','poppy'],ALL=[...CORE,...NP],DAY=['sara','ben','sally','kids',...NP];
 const D=[
-{id:'sun-20',sl:['Barbie',"A barbecue. And they're prawns on the barbie, never shrimp."],d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara lands. An easy first day: a swim, a lookout, prawns and a crash course in Aussie snacks.',stops:[
+{id:'sun-20',sl:['Barbie',"A barbecue. And they're prawns on the barbie, never shrimp."],d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara lands. A pub parma on the way home, then an easy first day: a swim, a lookout, prawns and a crash course in Aussie snacks.',stops:[
 {t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ, landing 10:55am. Allow time for customs, so think out by around midday.',w:['ben','sally','kids','sara']},
-{t:'1:30 pm',n:'Lunch and unpack at home',b:'Nothing scheduled, just settle in.',w:ALL},
+{t:'1:00 pm',n:'Lunch at the Napier Hotel, Fitzroy',b:'An 1866 corner pub, on the way home from the airport. Parmas all round, and Sara has to try the roo parma, their signature.',w:['ben','sally','kids','sara']},
+{t:'3:00 pm',n:'Home to unpack',b:'About an hour from Fitzroy. Nothing scheduled, just settle in.',w:ALL},
 {t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm.',w:ALL,g:['beach']},
 {t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
 {t:'7:45 pm',n:'Prawns on the barbie + outdoor movie',b:'Plus the Aussie snack test: Tim Tam Slam, Vegemite on toast, a sausage roll and a lamington.',w:ALL}],
@@ -456,7 +457,7 @@ ${[0,1,2,3,4,5].map(i=>`<ellipse cx="${340+i*34}" cy="${372-i*6+(i%2)*6}" rx="5"
 };
 
 const SL={
-'sun-20':[['Snag','A sausage. Best served on one slice of white bread with fried onions and tomato sauce.'],['Bottle-o','The bottle shop, where you buy grog (alcohol). Some even have a drive-through.'],["She'll be right","It'll all work out fine. Roughly the national motto."]],
+'sun-20':[['Snag','A sausage. Best served on one slice of white bread with fried onions and tomato sauce.'],['Parma','Chicken parmigiana: schnitzel, napoli sauce, ham, melted cheese and chips. Every pub has one. Sydney calls it a parmy. Ignore Sydney.'],["She'll be right","It'll all work out fine. Roughly the national motto."]],
 'tue-22':[['Hard yakka','Hard work. Like 14 km of trail before breakfast.'],['Chockers','Absolutely packed. See: Gold Leaf at 12:30.'],['Rack off','Go away. Usually said to the seagulls going for your dumplings.']],
 'mon-21':[['Devo','Devonshire tea: scones, jam, cream and a pot of tea. Jam first or cream first is a genuine argument.'],['Stickybeak','A nosy person. Lyrebirds are terrible stickybeaks and will copy whatever you say.'],['Fair dinkum','Genuine, the real deal. As in: "Fair dinkum, that bird just did a chainsaw."']],
 'wed-23':[['Hook turn',"A Melbourne-only road rule: to turn right in the city, you wait in the LEFT lane so the trams can pass. Locals hate it too."],['Arvo',"Afternoon. As in, 'carols this arvo'."],['Maccas',"McDonald's. Every Aussie kid's road-trip reward."]],
