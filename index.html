@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara's Aussie Christmas</title>
+<meta name="claude:search" content="An interactive day-by-day itinerary for a summer Christmas week on the Mornington Peninsula near Melbourne. Pick a day to see each stop, filter by who is coming, and tick off bookings. Bright bay-blue holiday poster style with an illustrated coastline, lighthouse and kangaroo. A trip planner, travel schedule or holiday agenda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bay:light-dark(#0a5c8a,#0d3550);--deep:light-dark(#063b5c,#071d2c);--sand:light-dark(#fff4dc,#1b2730);--bg:light-dark(#ffffff,#0b1720);--card:light-dark(#ffffff,#12222e);--ink:light-dark(#0b2233,#eaf3f8);--mute:light-dark(#4d6575,#9bb3c2);--line:light-dark(#dbe7ee,#22394a);--red:#ff4f3a;--sun:#ffc93c;--leaf:#2f9e6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--bay);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding-top:44px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:34ch;opacity:.92;margin:14px 0 22px}
+.count{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.count div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px}
+.count b{display:block;font:900 30px/1 Archivo,sans-serif;color:var(--sun)}
+.count span{font-size:13px;opacity:.85}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.count{margin-bottom:8px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<h1>Sara's Aussie Christmas</h1>
+<p>Seven days of beaches, bush runs, kangaroos, prawns on the barbie and carols under the stars. Based in Frankston, 20–27 December.</p>
+<div class="count">
+<div><b id="cd">–</b><span id="cdl">days until Sara lands</span></div>
+<div><b>3</b><span>chances to see roos</span></div>
+<div><b>6</b><span>beach swims planned</span></div>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Illustration of the bay at sunset with a lighthouse on the cliff, a kangaroo on the grass and a Christmas star">
+<circle cx="470" cy="120" r="70" fill="#ffc93c"/>
+<circle cx="470" cy="120" r="96" fill="#ffc93c" opacity=".18"/>
+<path d="M0 230 Q160 200 320 228 T640 220 V360 H0Z" fill="#063b5c"/>
+<path d="M0 255 Q120 238 260 256 T640 250 V360 H0Z" fill="#0b6fa6"/>
+<path d="M0 285 Q140 272 300 288 T640 282 V360 H0Z" fill="#fff4dc"/>
+<path d="M420 230 L470 150 L560 160 L640 190 V240 Q540 236 420 230Z" fill="#2f6e4f"/>
+<rect x="520" y="92" width="22" height="70" fill="#fff"/>
+<rect x="520" y="110" width="22" height="10" fill="#ff4f3a"/>
+<rect x="520" y="134" width="22" height="10" fill="#ff4f3a"/>
+<path d="M514 92 H548 L531 74Z" fill="#ff4f3a"/>
+<rect x="525" y="80" width="12" height="12" fill="#ffc93c"/>
+<g fill="#a0522d">
+<path d="M118 284 Q70 288 40 276 Q38 272 44 272 Q80 280 118 276Z"/>
+<ellipse cx="132" cy="250" rx="20" ry="34" transform="rotate(-18 132 250)"/>
+<ellipse cx="128" cy="276" rx="26" ry="14"/>
+<ellipse cx="138" cy="290" rx="26" ry="5"/>
+<ellipse cx="152" cy="212" rx="15" ry="10" transform="rotate(18 152 212)"/>
+<ellipse cx="140" cy="198" rx="4" ry="11" transform="rotate(-20 140 198)"/>
+<ellipse cx="147" cy="197" rx="4" ry="11" transform="rotate(5 147 197)"/>
+<path d="M146 236 q14 6 16 16" stroke="#a0522d" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+<circle cx="155" cy="208" r="2.5" fill="#2b1a0e"/><circle cx="166" cy="216" r="2.5" fill="#2b1a0e"/>
+<path d="M220 300 l8 -24 l8 24 M228 276 v-6" stroke="#2f9e6e" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M228 262 l3 7 h7 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 h7z" fill="#ffc93c"/>
+<g fill="#fff" opacity=".9"><path d="M300 270 q10 -6 20 0 q10 -6 20 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M360 300 q10 -6 20 0 q10 -6 20 0" stroke="#0b6fa6" stroke-width="3" fill="none"/></g>
+<path d="M60 90 l12 -6 l12 6 M100 70 l9 -5 l9 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg>
+</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0;scrollbar-width:none}
+.days button{scroll-snap-align:start;flex:none;border:0;border-radius:12px;padding:8px 14px;min-height:44px;background:rgba(255,255,255,.08);color:#fff;text-align:start}
+.days button b{display:block;font:700 15px/1.2 Archivo,sans-serif}
+.days button small{font-size:13px;opacity:.75}
+.days button[aria-selected=true]{background:var(--sun);color:#1a1300}
+.days button[aria-selected=true] small{opacity:.8}
+.who{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 12px;align-items:center}
+.who span{font-size:13px;opacity:.8;margin-right:4px}
+.who button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:600}
+.who button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+</style>
+<nav class="bar" aria-label="Days and people">
+<div class="wrap">
+<div class="days" id="days" role="tablist"></div>
+<div class="who" id="who"><span>Show who's in:</span></div>
+</div>
+</nav>
+
+<style>
+.day{padding:40px 0 24px}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:24px}
+.dhead h2{font-size:clamp(32px,4.5vw,48px);font-weight:900}
+.dhead p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stop{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:opacity .2s}
+.stop.dim{opacity:.28}
+.stop time{font:700 15px/1.3 Archivo,sans-serif;color:var(--bay)}
+:root[data-theme=dark] .stop time{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stop time{color:var(--sun)}}
+.stop h3{font-size:19px;font-weight:700}
+.stop p{margin:4px 0 8px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--sand);color:var(--ink)}
+.tag.roo{background:#a0522d;color:#fff}.tag.gf{background:var(--leaf);color:#fff}.tag.book{background:var(--red);color:#fff}.tag.beach{background:#0b6fa6;color:#fff}
+.ppl{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ppl i{font-style:normal;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.plan-b{margin-top:18px;border-radius:18px;padding:16px 18px;background:var(--sand);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.plan-b b{font-family:Archivo,sans-serif}
+.plan-b .ico{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 18px Archivo,sans-serif}
+@media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr);gap:4px}.dhead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section class="day" id="day" aria-live="polite"></section>
+</main>
+
+<style>
+.band{background:var(--deep);color:#fff;padding:48px 0;margin-top:24px}
+.band h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:6px}
+.band .sub{opacity:.8;margin:0 0 24px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;accent-color:var(--sun);margin:2px 0 0}
+.checks b{display:block}
+.checks small{opacity:.75;font-size:14px}
+.checks input:checked+span{opacity:.5;text-decoration:line-through}
+.prog{height:10px;border-radius:99px;background:rgba(255,255,255,.15);margin:0 0 18px;overflow:hidden}
+.prog div{height:100%;background:var(--sun);width:0;transition:width .3s}
+.roos{display:grid;gap:12px}
+.roo{display:grid;grid-template-columns:minmax(0,1fr);background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.roo b{font-family:Archivo,sans-serif;font-size:17px}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:8px}
+.meter div{height:100%;border-radius:99px;background:#d9894e}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:32px}
+.tips div{border-top:3px solid var(--sun);padding-top:10px}
+.tips b{font-family:Archivo,sans-serif;display:block;margin-bottom:4px}
+.tips p{margin:0;opacity:.85;font-size:15px}
+footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="prep">
+<div class="wrap">
+<div class="cols">
+<div>
+<h2>Book it before it's gone</h2>
+<p class="sub">Christmas week fills fast. Ticks are saved on this device.</p>
+<div class="prog"><div id="pg"></div></div>
+<ul class="checks" id="checks"></ul>
+</div>
+<div>
+<h2>Kangaroo watch</h2>
+<p class="sub">Three goes at it, from wild to hand-fed.</p>
+<div class="roos" id="roos"></div>
+</div>
+</div>
+<div class="tips" id="tips"></div>
+</div>
+</section>
+<footer class="wrap">Times are a guide, not gospel. Check Christmas-week opening hours before heading off.</footer>
+
+<script>
+{
+const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids'};
+const ALL=['sara','ben','sally','aimee','kids'],DAYTIME=['sara','ben','sally','kids'];
+const D=[
+{id:'sun-20',d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara flies in from New Zealand. An easy, sunny first day with a swim, a lookout and prawns.',stops:[
+{t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ from New Zealand. Allow time for customs, so think out by around midday.',w:['ben','sally','kids','sara']},
+{t:'1:30 pm',n:'Lunch and unpack at home',b:'Nothing scheduled, just settle in.',w:ALL},
+{t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm.',w:ALL,g:['beach']},
+{t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
+{t:'7:45 pm',n:'Prawns on the barbie + outdoor movie',b:'BBQ, salads and the projector in the backyard.',w:ALL,g:['gf']}],
+pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
+{id:'mon-21',d:'Mon 21',t:'Two Bays & yum cha',s:'An early trail run through roo country, the Cape Schanck cliffs, then trolley yum cha while Aimee is at work.',stops:[
+{t:'6:30 am',n:'Run Two Bays: Greens Bush to Cape Schanck',b:'About 10–14 km on a mostly rolling grassy trail. Go early for the best chance of wild kangaroos and cooler air.',w:['ben','sara'],g:['roo']},
+{t:'8:30 am',n:'Family meets at Cape Schanck lighthouse',b:'Car shuttle and pickup. Walk the boardwalk out to Pulpit Rock.',w:['sally','kids','ben','sara']},
+{t:'9:30 am',n:'Breakfast nearby, then home for a rest',b:'Shower, feet up.',w:DAYTIME},
+{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Aimee isn\'t there, so gluten isn\'t a problem.',w:DAYTIME},
+{t:'5:30 pm',n:'Backyard BBQ + movie',b:'Aimee home from work.',w:ALL,g:['gf']}],
+pb:'If it\'s over 32°C or there\'s a fire ban, shorten the run to Bushrangers Bay and back, or swap it with Saturday.'},
+{id:'tue-22',d:'Tue 22',t:'Wilsons Prom',s:'The big wild day: granite peaks, squeaky white sand, wombats and roos. About 2.5 hours each way.',stops:[
+{t:'7:00 am',n:'Drive to Wilsons Promontory',b:'Leave early to beat the heat and the summer crowds. Kids optional, as it\'s a long day for small legs.',w:['ben','sara','sally','kids']},
+{t:'9:45 am',n:'Mt Oberon summit walk',b:'Views over the whole Prom. A shuttle runs to Telegraph Saddle in peak periods.',w:['ben','sara','sally']},
+{t:'12:30 pm',n:'Lunch at Tidal River',b:'Bring a picnic. The general store has been under renovation.',w:['ben','sara','sally','kids']},
+{t:'2:00 pm',n:'Squeaky Beach swim',b:'The sand really does squeak. Turquoise water and huge boulders.',w:['ben','sara','sally','kids'],g:['beach']},
+{t:'4:00 pm',n:'Prom Wildlife Walk',b:'Open grassland with wild kangaroos, emus and wombats in the late afternoon.',w:['ben','sara','sally','kids'],g:['roo']},
+{t:'7:30 pm',n:'Home, easy dinner with Aimee',b:'Takeaway or leftovers.',w:ALL,g:['gf']}],
+pb:'Heatwave or fire ban? Swap with Moonlit Sanctuary and a bay beach, and do Phillip Island\'s penguins one evening instead.'},
+{id:'wed-23',d:'Wed 23',t:'City day & carols',s:'Laneways, Christmas windows and Thai food in the city, then carols at the Music Bowl.',stops:[
+{t:'9:30 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAYTIME},
+{t:'10:30 am',n:'Degraves St + Hosier Lane',b:'Coffee in the laneways and street art.',w:DAYTIME},
+{t:'11:30 am',n:'Myer Christmas windows, Bourke St',b:'A Melbourne tradition, and the kids\' favourite.',w:DAYTIME},
+{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Proper Thai, with gluten-free options at both if Aimee meets us later.',w:DAYTIME,g:['gf','book']},
+{t:'2:00 pm',n:'Royal Botanic Gardens',b:'Shade, lawns and space for the kids to run off lunch, right beside the Music Bowl.',w:DAYTIME},
+{t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Picnic rug, hats, sunscreen, water. Aimee joins after work if she can.',w:ALL},
+{t:'Evening',n:'Train home',b:'Tired kids, happy adults.',w:ALL}],
+pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the Music Bowl.'},
+{id:'thu-24',d:'Thu 24',t:'Dolphins & Christmas Eve',s:'The kids head into the city for Elf. Sally and Sara get a day for themselves, and everyone is home for the Santa run.',stops:[
+{t:'Morning',n:'Kids to Elf the Musical with Nan and Pop',b:'In the city.',w:['kids']},
+{t:'8:00 am',n:'Sally + Sara: swim with wild dolphins',b:'Polperro from Sorrento pier. Wild bottlenose dolphins and fur seals. About 3 hours on the water.',w:['sally','sara'],g:['book','beach']},
+{t:'1:30 pm',n:'Sally + Sara: Peninsula Hot Springs',b:'Hilltop pool and a slow soak afterwards.',w:['sally','sara'],g:['book']},
+{t:'Daytime',n:'Ben: Christmas prawn run + prep',b:'Collect the seafood, stock the esky, make the pavlova.',w:['ben']},
+{t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL,g:['gf']},
+{t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
+pb:'Bay too rough for the dolphin boat? The operator will reschedule, so make it a spa-only day.'},
+{id:'fri-25',d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a swim, seafood and backyard cricket.',stops:[
+{t:'Early',n:'Presents',b:'Kids up at dawn, no doubt.',w:ALL},
+{t:'10:00 am',n:'Christmas morning swim',b:'Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
+{t:'1:00 pm',n:'Christmas lunch',b:'Prawns, cold meats, salads, pavlova. All naturally gluten-free.',w:ALL,g:['gf']},
+{t:'Afternoon',n:'Backyard cricket',b:'Sara learns the rules, roughly.',w:ALL},
+{t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
+pb:'Too hot? Swap the afternoon cricket for the sprinkler and an ice-block run.'},
+{id:'sat-26',d:'Sat 26',t:'Roos & recovery',s:'A slow Boxing Day: hand-feed kangaroos 15 minutes from home, then a lazy beach.',stops:[
+{t:'9:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Open every day except Christmas Day. Free-roaming roos and wallabies to hand-feed, plus koalas and dingoes.',w:ALL,g:['roo']},
+{t:'Afternoon',n:'Mount Martha or Mothers Beach',b:'Bay swim, fish and chips. Boxing Day Test on the radio.',w:ALL,g:['beach']},
+{t:'Evening',n:'Farewell BBQ + movie',b:'Last night together.',w:ALL,g:['gf']}],
+pb:'If Monday\'s run got moved, this is the morning for it.'},
+{id:'sun-27',d:'Sun 27',t:'Farewell',s:'Sara heads home. Flight time to come.',stops:[
+{t:'TBC',n:'Airport run',b:'Allow about 75 minutes to the airport from Frankston on a Sunday, plus international check-in time.',w:['ben','sara']}],
+pb:''}];
+
+const TAG={roo:'Kangaroos',gf:'GF-friendly',book:'Book ahead',beach:'Beach'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,filt=null;
+try{const h=location.hash.slice(1);const i=D.findIndex(x=>x.id===h);if(i>=0)cur=i}catch(e){}
+
+const days=document.getElementById('days');
+days.innerHTML=D.map((x,i)=>`<button role="tab" id="t-${x.id}" aria-selected="${i===cur}"><b>${x.d} Dec</b><small>${esc(x.t)}</small></button>`).join('');
+days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...days.children].indexOf(b))});
+
+const who=document.getElementById('who');
+who.insertAdjacentHTML('beforeend',Object.entries(P).map(([k,v])=>`<button aria-pressed="false" data-k="${k}">${v}</button>`).join(''));
+who.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=filt===b.dataset.k?null:b.dataset.k;for(const x of who.querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.k===filt);render()});
+
+const day=document.getElementById('day');
+function render(){
+const x=D[cur];
+day.innerHTML=`<div class="dhead"><div><h2>${x.d} Dec · ${esc(x.t)}</h2><p>${esc(x.s)}</p></div><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>
+<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(s.w.length===5?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
+${x.pb?`<div class="plan-b"><div class="ico">B</div><div><b>Plan B</b><br>${esc(x.pb)}</div></div>`:''}`;
+document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.length-1;
+}
+function go(i){if(i<0||i>=D.length)return;cur=i;for(const [j,b] of [...days.children].entries())b.setAttribute('aria-selected',j===i);days.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});try{history.replaceState(null,'','#'+D[i].id)}catch(e){}render()}
+day.addEventListener('click',e=>{if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+window.addEventListener('hashchange',()=>{const i=D.findIndex(x=>x.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
+render();
+
+const C=[
+['polperro','Polperro dolphin swim','Thu 24, 8am from Sorrento pier. Sally + Sara. Bookings essential.'],
+['springs','Peninsula Hot Springs','Thu 24, afternoon session. Sells out over Christmas.'],
+['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain, for 5.'],
+['prawns','Christmas seafood order','Pre-order prawns for Christmas Eve pickup.'],
+['shuttle','Two Bays shuttle car','Mon 21. Drop at Greens Bush, pick up at Cape Schanck.'],
+['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
+const ck=document.getElementById('checks');let saved={};
+try{saved=JSON.parse(localStorage.getItem('sara-xmas-checks')||'{}')}catch(e){}
+ck.innerHTML=C.map(([k,n,d])=>`<li><label><input type="checkbox" id="c-${k}" data-k="${k}"${saved[k]?' checked':''}><span><b>${n}</b><small>${d}</small></span></label></li>`).join('');
+const pg=document.getElementById('pg');
+const prog=()=>{const n=ck.querySelectorAll('input:checked').length;pg.style.width=(n/C.length*100)+'%'};
+ck.addEventListener('change',e=>{saved[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('sara-xmas-checks',JSON.stringify(saved))}catch(err){}prog()});
+prog();
+
+document.getElementById('roos').innerHTML=[
+['Mon 21 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70],
+['Tue 22 · Wilsons Prom Wildlife Walk','Wild roos, emus and wombats grazing in the late afternoon.',85],
+['Sat 26 · Moonlit Sanctuary','Free-roaming and hand-fed. Basically guaranteed.',100]
+].map(([a,b,p])=>`<div class="roo"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
+
+document.getElementById('tips').innerHTML=[
+['Sun is serious','The UV index is extreme in late December. Hat, SPF50+ and a shirt for swims, even when it\'s cloudy.'],
+['Snakes on the trail','They\'re active in summer. Stay on the track, wear proper shoes and give them space.'],
+['Fire ban days','On a total fire ban day, parks can close and BBQs are banned. Check before the Prom.'],
+['Swim between the flags','The bay is calm. Ocean beaches like Sorrento back beach have strong rips.']
+].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+
+const cd=document.getElementById('cd'),cdl=document.getElementById('cdl');
+const now=new Date(),t=new Date(2026,11,20),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const n=Math.round((t-today)/864e5);
+if(n>0){cd.textContent=n}else if(n>-8){cd.textContent='Day '+(1-n);cdl.textContent='of Sara\'s visit'}else{cd.textContent='♥';cdl.textContent='thanks for coming, Sara'}
+}
+</script>
+</body>
+</html>
