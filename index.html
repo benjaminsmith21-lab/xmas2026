@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 <div class="count">
 <div><b id="cd">–</b><span id="cdl">sleeps until Sara lands</span></div>
 <div><b>3</b><span>chances to see roos</span></div>
-<div><b>3</b><span>run club sessions</span></div>
+<div><b>2</b><span>run club sessions</span></div>
 </div>
 </div>
 <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Sunset postcard of the bay: a lighthouse on the cliffs, a Norfolk pine strung with fairy lights, and a kangaroo in a Santa hat on the beach beside an umbrella and an esky">
@@ -283,13 +283,14 @@ const D=[
 {t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
 {t:'7:45 pm',n:'Prawns on the barbie + outdoor movie',b:'BBQ, salads and the projector in the backyard.',w:ALL}],
 pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
-{id:'mon-21',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Mon 21',t:'Run club, roos & yum cha',s:'Sara meets the local run club, hand-feeds kangaroos, then has trolley yum cha in Springvale.',stops:[
-{t:'5:15 am',n:'Run club, Olivers Hill',b:'Hill session with the crew until 6:30. Sara is welcome to come along and suffer.',w:['ben','sara'],g:['run']},
-{t:'9:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Free-roaming roos and wallabies to hand-feed, plus koalas, wombats and dingoes. 15 minutes from home.',w:DAYTIME,g:['roo']},
+{id:'mon-21',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Mon 21',t:'Two Bays & yum cha',s:'An early trail run through roo country, the Cape Schanck cliffs, then trolley yum cha in Springvale. Olivers Hill run club gets a miss today.',stops:[
+{t:'6:30 am',n:'Run Two Bays: Greens Bush to Cape Schanck',b:'About 10–14 km on a mostly rolling grassy trail. Go early for the best chance of wild kangaroos and cooler air.',w:['ben','sara'],g:['roo']},
+{t:'8:30 am',n:'Family meets at Cape Schanck lighthouse',b:'Car shuttle and pickup. Walk the boardwalk out to Pulpit Rock, then breakfast nearby.',w:DAYTIME},
+{t:'10:30 am',n:'Home for a shower and a rest',b:'Feet up.',w:DAYTIME},
 {t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables.',w:DAYTIME},
 {t:'3:30 pm',n:'Cool off at the beach',b:'Frankston or Seaford, whichever is quieter.',w:DAYTIME,g:['beach']},
 {t:'5:30 pm',n:'Backyard BBQ + movie',b:'Aimee home from work.',w:ALL}],
-pb:'Stinker of a day? Get to Moonlit at opening, have yum cha in the air-con, and leave the swim until late afternoon.'},
+pb:'Over 32°C or a fire ban? Cut the run to Bushrangers Bay and back from the lighthouse.'},
 {id:'tue-22',sl:['Roo',"A kangaroo. Also: 'roo bar', the metal guard on the front of a country ute."],d:'Tue 22',t:'Wilsons Prom',s:'The big wild day: granite peaks, squeaky white sand, wombats and roos. About 2.5 hours each way.',stops:[
 {t:'7:00 am',n:'Drive to Wilsons Promontory',b:'Leave early to beat the heat and the summer crowds. Kids optional, as it\'s a long day for small legs.',w:['ben','sara','sally','kids']},
 {t:'9:45 am',n:'Mt Oberon summit walk',b:'Views over the whole Prom. A shuttle runs to Telegraph Saddle in peak periods.',w:['ben','sara','sally']},
@@ -315,21 +316,20 @@ pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the 
 {t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
 {t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
 pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'},
-{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: run club, presents, a swim, seafood and backyard cricket.',stops:[
-{t:'5:15 am',n:'Christmas morning run club, Olivers Hill',b:'Until 6:30. Santa hats encouraged. Home before the kids wake up, hopefully.',w:['ben','sara'],g:['run']},
-{t:'7:00 am',n:'Presents',b:'Kids up at dawn, no doubt.',w:ALL},
+{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a Christmas run, a swim, seafood and backyard cricket.',stops:[
+{t:'Dawn',n:'Presents',b:'Kids up at sparrow\'s fart, no doubt.',w:ALL},
+{t:'7:00 am',n:'Christmas morning run club, Olivers Hill',b:'Time TBC. Santa hats encouraged.',w:['ben','sara'],g:['run']},
 {t:'10:00 am',n:'Christmas morning swim',b:'Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
 {t:'1:00 pm',n:'Christmas lunch',b:'Prawns, cold meats, salads, pavlova.',w:FAM},
 {t:'Afternoon',n:'Backyard cricket',b:'Sara learns the rules, roughly. Poppy umpires.',w:FAM},
 {t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
 pb:'Too hot? Swap the afternoon cricket for the sprinkler and an ice-block run.'},
-{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Two Bays & Boxing Day',s:'A trail run through roo country, the Cape Schanck cliffs, then a lazy Boxing Day at the beach. Aimee\'s off, so she comes too.',stops:[
-{t:'6:30 am',n:'Run Two Bays: Greens Bush to Cape Schanck',b:'About 10–14 km on a mostly rolling grassy trail. Go early for the best chance of wild kangaroos and cooler air.',w:['ben','sara'],g:['roo']},
-{t:'8:30 am',n:'Everyone meets at Cape Schanck lighthouse',b:'Car shuttle and pickup. Walk the boardwalk out to Pulpit Rock.',w:ALL},
-{t:'10:30 am',n:'Sorrento back beach rock pools',b:'Ocean rock pools to explore, then fish and chips on the bay side.',w:ALL,g:['beach']},
-{t:'Afternoon',n:'Lazy bay swim at Mothers Beach',b:'Boxing Day Test on the radio.',w:ALL,g:['beach']},
+{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Boxing Day recovery',s:'Nothing before lunch. Sleep in, nurse the Christmas hangover, then roos and a lazy swim in the arvo.',stops:[
+{t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties and cold pav. Boxing Day Test on the telly.',w:ALL},
+{t:'1:00 pm',n:'Moonlit Sanctuary, Pearcedale',b:'15 minutes away. Free-roaming roos and wallabies to hand-feed, plus koalas, wombats and dingoes. Last entry 3pm.',w:ALL,g:['roo']},
+{t:'4:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
 {t:'Evening',n:'Farewell BBQ + movie',b:'Last night together.',w:ALL}],
-pb:'Over 32°C or a fire ban? Cut the run to Bushrangers Bay and back from the lighthouse.'},
+pb:'Too seedy for roos? Skip Moonlit and just do the beach. The roos have been seen twice already.'},
 {id:'sun-27',sl:['Hooroo','Goodbye, see you later. Come back soon, Sara.'],d:'Sun 27',t:'Farewell',s:'Sara heads home. Flight time to come.',stops:[
 {t:'TBC',n:'Airport run',b:'Allow about 75 minutes to the airport from Frankston on a Sunday, plus international check-in time.',w:['ben','sara']}],
 pb:''}];
@@ -364,9 +364,9 @@ render();
 
 const C=[
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
-['moonlit','Moonlit Sanctuary','Mon 21, 9:30am opening. Buy roo food at the gate.'],
+['moonlit','Moonlit Sanctuary','Sat 26, early arvo. Last entry 3pm. Buy roo food at the gate.'],
 ['prawns','Christmas seafood order','Pre-order prawns for Christmas Eve pickup.'],
-['shuttle','Two Bays shuttle car','Sat 26. Drop at Greens Bush, pick up at Cape Schanck.'],
+['shuttle','Two Bays shuttle car','Mon 21. Drop at Greens Bush, pick up at Cape Schanck.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
 ['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
 const ck=document.getElementById('checks');let saved={};
@@ -378,9 +378,9 @@ ck.addEventListener('change',e=>{saved[e.target.dataset.k]=e.target.checked;try{
 prog();
 
 document.getElementById('roos').innerHTML=[
-['Mon 21 · Moonlit Sanctuary','Free-roaming and hand-fed. Basically guaranteed.',100],
+['Mon 21 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70],
 ['Tue 22 · Wilsons Prom Wildlife Walk','Wild roos, emus and wombats grazing in the late afternoon.',85],
-['Sat 26 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70]
+['Sat 26 · Moonlit Sanctuary','Free-roaming and hand-fed. Basically guaranteed.',100]
 ].map(([a,b,p])=>`<div class="roo"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
 
 document.getElementById('tips').innerHTML=[
