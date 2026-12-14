@@ -66,12 +66,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 <div>
 <span class="kick">Merry Chrissy, Sara!</span>
 <h1>Sara's Aussie Christmas</h1>
-<p>Christmas in thongs, not snow boots. Seven days of beaches, bush runs, kangaroos, prawns on the barbie and carols under the stars. Based in Frankston, 20–27 December. No worries.</p>
-<div class="count">
-<div><b id="cd">–</b><span id="cdl">sleeps until Sara lands</span></div>
-<div><b>3</b><span>chances to see roos</span></div>
-<div><b>2</b><span>run club sessions</span></div>
-</div>
+<p>Seven days of beaches, bush runs, kangaroos, prawns, carols under the stars and Christmas in thongs.</p>
 </div>
 <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Sunset postcard of the bay: a lighthouse on the cliffs, a Norfolk pine strung with fairy lights, and a kangaroo in a Santa hat on the beach beside an umbrella and an esky">
 <defs>
@@ -199,7 +194,6 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 <nav class="bar" aria-label="Days and people">
 <div class="wrap">
 <div class="days" id="days" role="tablist"></div>
-<div class="who" id="who"><span>Show who's in:</span></div>
 </div>
 </nav>
 
@@ -218,6 +212,15 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .dhead p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.crewh{font-size:22px;font-weight:900;margin:0}
+.crews{margin:2px 0 12px;color:var(--mute);font-size:15px}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:26px}
+.crew button{text-align:start;border:2px solid var(--line);border-top:6px solid var(--pc);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;min-height:44px;display:flex;flex-direction:column;justify-content:flex-start}
+.crew button b{font:900 17px/1.2 Archivo,sans-serif;display:block;margin-bottom:6px}
+.crew ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;line-height:1.35}
+.crew li span{font-weight:700;color:var(--mute);font-size:13px;display:block}
+.crew button[aria-pressed=true]{border-color:var(--pc);box-shadow:0 0 0 3px var(--pc) inset}
+.stop.on{border-color:var(--pc);box-shadow:inset 5px 0 0 var(--pc)}
 .stops{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .stop{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:opacity .2s}
 .stop.dim{opacity:.28}
@@ -296,6 +299,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 <script>
 {
 const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids',nanny:'Nanny',poppy:'Poppy'};
+const PC={sara:'#ff4f3a',ben:'#0a5c8a',sally:'#2f9e6e',aimee:'#8e5bb5',kids:'#e0a800',nanny:'#e67e22',poppy:'#6d4c41'};
 const CORE=['sara','ben','sally','aimee','kids'],NP=['nanny','poppy'],ALL=[...CORE,...NP],DAY=['sara','ben','sally','kids',...NP];
 const D=[
 {id:'sun-20',sl:['Barbie',"A barbecue. And they're prawns on the barbie, never shrimp."],d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara flies in from New Zealand. An easy first day: a swim, a lookout, prawns and a crash course in Aussie snacks.',stops:[
@@ -335,7 +339,10 @@ pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the 
 {id:'thu-24',sl:['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],d:'Thu 24',t:'Christmas Eve',s:'The kids head into the city for Elf with Nanny and Poppy. Sally and Sara get a free day, and everyone is home for the Santa run.',stops:[
 {t:'Morning',n:'Kids to Elf the Musical with Nanny and Poppy',b:'A big day in the city.',w:['kids','nanny','poppy']},
 {t:'All day',n:'Sally + Sara: free time',b:'A day for the two of them, their pick. Beach, shops, wineries, a long lunch, or nothing at all.',w:['sally','sara']},
-{t:'Daytime',n:'Ben: Christmas prawn run + prep',b:'Collect the seafood, stock the esky, make the pavlova.',w:['ben']},
+{t:'7:30 am',n:'Ben: seafood pickup',b:'Collect the pre-ordered prawns and seafood. Go early, because Christmas Eve queues are brutal.',w:['ben']},
+{t:'9:30 am',n:'Ben: supermarket run',b:'Ham, bread rolls, salad gear, cream and berries for the pav, snags for tonight.',w:['ben']},
+{t:'11:00 am',n:'Ben: drinks + ice',b:'Drinks for two days and bags of ice for the esky.',w:['ben']},
+{t:'Afternoon',n:'Ben: Christmas prep',b:'Bake the pav (it cools in the oven for hours), prep the prawns and salads, clean the BBQ.',w:['ben']},
 {t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
 {t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
 pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'},
@@ -469,21 +476,18 @@ const days=document.getElementById('days');
 days.innerHTML=D.map((x,i)=>`<button role="tab" id="t-${x.id}" aria-selected="${i===cur}"><b>${x.d} Dec</b><small>${esc(x.t)}</small></button>`).join('');
 days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...days.children].indexOf(b))});
 
-const who=document.getElementById('who');
-who.insertAdjacentHTML('beforeend',Object.entries(P).map(([k,v])=>`<button aria-pressed="false" data-k="${k}">${v}</button>`).join(''));
-who.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=filt===b.dataset.k?null:b.dataset.k;for(const x of who.querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.k===filt);render()});
-
 const day=document.getElementById('day');
 function render(){
 const x=D[cur];
 day.innerHTML=`<div class="dhead"><div><h2>${x.d} Dec · ${esc(x.t)}</h2><p>${esc(x.s)}</p><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>${SC[x.id]||''}</div>
-<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
+<h3 class="crewh">Who's doing what</h3><p class="crews">Tap someone to highlight their day.</p><div class="crew">${Object.keys(P).map(k=>{const it=x.stops.filter(s=>s.w.includes(k));return `<button aria-pressed="${filt===k}" data-k="${k}" style="--pc:${PC[k]}"><b>${P[k]}</b><ul>${it.length?it.map(s=>`<li><span>${esc(s.t)}</span> ${esc(s.n.replace(/^(Ben|Adults|Sally \+ Sara): (.)/,(m,a,c)=>c.toUpperCase()))}</li>`).join(''):'<li>Nothing planned</li>'}</ul></button>`}).join('')}</div>
+<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}${filt&&s.w.includes(filt)?' on':''}" style="--pc:${filt?PC[filt]:'transparent'}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
 <button class="word" id="word" aria-expanded="false"><span class="star">★</span><span><small>Aussie word of the day</small><b>${esc(x.sl[0])}</b><small class="h">Tap for the translation</small><small class="m">${esc(x.sl[1])}</small></span><em>Strine</em></button>
 ${x.pb?`<div class="plan-b"><div class="ico">B</div><div><b>Plan B</b><br>${esc(x.pb)}</div></div>`:''}`;
 document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.length-1;
 }
 function go(i){if(i<0||i>=D.length)return;cur=i;for(const [j,b] of [...days.children].entries())b.setAttribute('aria-selected',j===i);days.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});try{history.replaceState(null,'','#'+D[i].id)}catch(e){}render()}
-day.addEventListener('click',e=>{const w=e.target.closest('#word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
+day.addEventListener('click',e=>{const cb=e.target.closest('.crew button');if(cb){filt=filt===cb.dataset.k?null:cb.dataset.k;render();return}const w=e.target.closest('#word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 window.addEventListener('hashchange',()=>{const i=D.findIndex(x=>x.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
 render();
@@ -492,7 +496,7 @@ const C=[
 ['moonlit','Moonlit night tour','Sat 26 at dusk. Places are limited. Check the start time and that it suits a 4-year-old.'],
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
 ['carols','Carols tickets for Nanny + Poppy?','Wed 23. Check you have enough if they\'re coming.'],
-['prawns','Christmas seafood order','Pre-order prawns for Christmas Eve pickup.'],
+['prawns','Christmas seafood order','Pre-order prawns for Ben\'s 7:30am Christmas Eve pickup.'],
 ['shuttle','Two Bays drop-off','Mon 21, 5:45am. Nanny + Poppy drop the runners at Greens Bush.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
 ['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
@@ -526,10 +530,7 @@ let B='';for(let i=0;i<50;i++){B+=`<path d="M${i*20} 0 h20 l-10 30z" fill="${['#
 document.getElementById('bunt').innerHTML='<rect width="1000" height="3" fill="#063b5c"/>'+B;
 const F=['★','✦','❄'];
 document.getElementById('fall').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*47)%100}%;color:${cols[i%4]};font-size:${10+(i*7)%14}px;animation-duration:${7+(i*13)%9}s;animation-delay:-${(i*17)%11}s;opacity:.75">${F[i%3]}</i>`).join('');
-const cd=document.getElementById('cd'),cdl=document.getElementById('cdl');
-const now=new Date(),t=new Date(2026,11,20),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const n=Math.round((t-today)/864e5);
-if(n>0){cd.textContent=n}else if(n>-8){cd.textContent='Day '+(1-n);cdl.textContent='of Sara\'s visit'}else{cd.textContent='♥';cdl.textContent='thanks for coming, Sara'}
+
 }
 </script>
 </body>
