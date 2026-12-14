@@ -29,7 +29,9 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .count div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px}
 .count b{display:block;font:900 30px/1 Archivo,sans-serif;color:var(--sun)}
 .count span{font-size:13px;opacity:.85}
-.scene{width:100%;height:auto;display:block}
+.scene{width:100%;height:auto;display:block;border-radius:28px;transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,20,40,.35);margin-bottom:34px;background:#fff;padding:8px}
+.shim{animation:sh 2.2s ease-in-out infinite alternate}@keyframes sh{to{opacity:.15;transform:translateX(6px)}}
+.beam{transform-origin:546px 122px;animation:bm 5s ease-in-out infinite alternate}@keyframes bm{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
 @media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.count{margin-bottom:8px}}
 .lights{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;z-index:2}
 .lights svg{width:100%;height:100%;display:block}
@@ -40,8 +42,8 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .fall i{position:absolute;top:-20px;font-style:normal;animation:drop linear infinite}
 @keyframes drop{to{transform:translateY(560px) rotate(360deg)}}
 .hero .wrap{position:relative;z-index:2}
-.santa{animation:bob 2.4s ease-in-out infinite;transform-origin:150px 290px}
-@keyframes bob{50%{transform:rotate(-3deg)}}
+.santa{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:rotate(-2.5deg) translateY(-2px)}}
 </style>
 <header class="hero">
 <div class="lights"><svg id="lights" preserveAspectRatio="none" viewBox="0 0 1000 46"></svg></div>
@@ -54,59 +56,115 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 <div class="count">
 <div><b id="cd">–</b><span id="cdl">sleeps until Sara lands</span></div>
 <div><b>3</b><span>chances to see roos</span></div>
-<div><b>6</b><span>beach swims planned</span></div>
+<div><b>3</b><span>run club sessions</span></div>
 </div>
 </div>
-<svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Illustration of the bay at sunset with a lighthouse on the cliff, a kangaroo on the grass and a Christmas star">
-<circle cx="470" cy="120" r="70" fill="#ffc93c"/>
-<circle cx="470" cy="120" r="96" fill="#ffc93c" opacity=".18"/>
-<path d="M0 230 Q160 200 320 228 T640 220 V360 H0Z" fill="#063b5c"/>
-<path d="M0 255 Q120 238 260 256 T640 250 V360 H0Z" fill="#0b6fa6"/>
-<path d="M0 285 Q140 272 300 288 T640 282 V360 H0Z" fill="#fff4dc"/>
-<g aria-hidden="true">
-<path d="M412 86 Q440 22 512 26 Q548 30 544 62 L530 86Z" fill="#ff4f3a"/>
-<ellipse cx="471" cy="86" rx="64" ry="11" fill="#fff"/>
-<circle cx="546" cy="64" r="11" fill="#fff"/>
-<ellipse cx="448" cy="122" rx="15" ry="11" fill="#0b2233"/><ellipse cx="492" cy="122" rx="15" ry="11" fill="#0b2233"/>
-<path d="M463 120 h14" stroke="#0b2233" stroke-width="4"/>
-<path d="M448 150 q22 16 44 0" stroke="#a86b00" stroke-width="4" fill="none" stroke-linecap="round"/>
-<line x1="330" y1="236" x2="336" y2="306" stroke="#5a3b1e" stroke-width="3"/>
-<path d="M282 250 Q328 200 378 244Z" fill="#ff4f3a"/>
-<path d="M306 248 Q326 208 336 246Z M346 246 Q340 210 360 245Z" fill="#fff"/>
-<rect x="380" y="282" width="40" height="22" rx="3" fill="#1e88e5"/>
-<rect x="377" y="277" width="46" height="8" rx="3" fill="#fff"/>
-<ellipse cx="262" cy="318" rx="6" ry="13" fill="#ff4f3a" transform="rotate(-20 262 318)"/>
-<ellipse cx="280" cy="320" rx="6" ry="13" fill="#2f9e6e" transform="rotate(15 280 320)"/>
-<path d="M259 314 l3 -6 l4 6 M277 316 l3 -6 l4 6" stroke="#fff" stroke-width="2" fill="none"/>
-<path d="M196 334 Q236 318 290 326 Q240 340 196 334Z" fill="#ffc93c"/>
-<path d="M210 331 Q240 324 276 327" stroke="#ff4f3a" stroke-width="3" fill="none"/>
-<circle cx="531" cy="152" r="8" fill="none" stroke="#2f9e6e" stroke-width="4"/>
-<path d="M527 160 l4 -4 l4 4" stroke="#ff4f3a" stroke-width="3" fill="none"/>
+<svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Sunset postcard of the bay: a lighthouse on the cliffs, a Norfolk pine strung with fairy lights, and a kangaroo in a Santa hat on the beach beside an umbrella and an esky">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fa5"/><stop offset=".45" stop-color="#7fa9c9"/><stop offset=".75" stop-color="#ffb37a"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7fb5"/><stop offset="1" stop-color="#0a4f7a"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9bf"/><stop offset="1" stop-color="#f2c983"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06b45"/><stop offset="1" stop-color="#6e3d27"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".7" stop-color="#ffd25a"/><stop offset="1" stop-color="#ffb43c"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff1b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+<clipPath id="card"><rect width="640" height="400" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="300" cy="252" r="170" fill="url(#glow)"/>
+<circle cx="300" cy="252" r="58" fill="url(#sun)"/>
+<path d="M0 252 Q40 232 90 238 Q130 228 170 246 L170 252Z" fill="#5d6f98" opacity=".55"/>
+<g fill="none" stroke="#2b4a6b" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M200 110 q8 -8 16 0 q8 -8 16 0"/><path d="M246 88 q6 -6 12 0 q6 -6 12 0"/><path d="M380 130 q6 -6 12 0 q6 -6 12 0"/></g>
+<rect y="250" width="640" height="150" fill="url(#sea)"/>
+<rect class="shim" x="245" y="262" width="110" height="3" rx="1.5" fill="#ffe08a" opacity="0.8" style="animation-delay:0s"/><rect class="shim" x="255" y="272" width="90" height="3" rx="1.5" fill="#ffe08a" opacity="0.7" style="animation-delay:0.4s"/><rect class="shim" x="263" y="282" width="74" height="3" rx="1.5" fill="#ffe08a" opacity="0.6" style="animation-delay:0.8s"/><rect class="shim" x="271" y="292" width="58" height="3" rx="1.5" fill="#ffe08a" opacity="0.5" style="animation-delay:0.2s"/><rect class="shim" x="278" y="302" width="44" height="3" rx="1.5" fill="#ffe08a" opacity="0.45" style="animation-delay:0.6s"/><rect class="shim" x="285" y="312" width="30" height="3" rx="1.5" fill="#ffe08a" opacity="0.4" style="animation-delay:1s"/>
+<polygon class="beam" points="546,122 330,92 330,152" fill="url(#beam)"/>
+<path d="M410 256 Q440 222 470 214 Q510 190 560 186 Q600 182 640 176 V290 H400Z" fill="url(#rock)"/>
+<path d="M430 250 Q470 240 520 244 M450 266 Q500 256 560 262 M470 280 Q540 272 640 274" stroke="#5a2f1d" stroke-width="2" fill="none" opacity=".5"/>
+<path d="M456 220 Q500 192 560 186 Q600 182 640 176 V196 Q600 198 560 202 Q510 206 470 226Z" fill="#4f8a55"/>
+<path d="M538 186 L541 132 H551 L554 186Z" fill="#fff"/>
+<path d="M541 150 h10 M540 166 h12" stroke="#e6e1d8" stroke-width="2"/>
+<rect x="536" y="128" width="20" height="4" rx="1" fill="#2b2b2b"/>
+<rect x="540" y="116" width="12" height="12" fill="#ffe08a"/>
+<path d="M538 116 Q546 104 554 116Z" fill="#d93a2b"/>
+<circle cx="546" cy="174" r="7" fill="none" stroke="#2a7048" stroke-width="3.5"/><path d="M543 181 l3 -3 l3 3" stroke="#ff4f3a" stroke-width="2.5" fill="none"/>
+<g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path d="M60 300 q20 -8 40 0 q20 -8 40 0"/><path d="M330 330 q16 -6 32 0 q16 -6 32 0"/><path d="M520 306 q16 -6 32 0"/></g>
+<path d="M0 340 Q120 318 260 330 Q420 344 520 326 Q590 316 640 322 V400 H0Z" fill="#fff" opacity=".55"/>
+<path d="M0 346 Q120 326 260 336 Q420 350 520 334 Q590 324 640 330 V400 H0Z" fill="url(#sand)"/>
+<rect x="76" y="290" width="8" height="58" fill="#4a2e1a"/>
+<path d="M66 150 Q80 134 94 150 Q80 140 66 150Z M80 120 L90.5 148 Q80 140 69.5 148Z" fill="#2a7048"/>
+<path d="M55 180 Q80 164 105 180 Q80 170 55 180Z M80 150 L98.75 178 Q80 170 61.25 178Z" fill="#1f5d3c"/>
+<path d="M44 210 Q80 194 116 210 Q80 200 44 210Z M80 180 L107.0 208 Q80 200 53.0 208Z" fill="#2a7048"/>
+<path d="M33 240 Q80 224 127 240 Q80 230 33 240Z M80 210 L115.25 238 Q80 230 44.75 238Z" fill="#1f5d3c"/>
+<path d="M22 270 Q80 254 138 270 Q80 260 22 270Z M80 240 L123.5 268 Q80 260 36.5 268Z" fill="#2a7048"/>
+<path d="M11 300 Q80 284 149 300 Q80 290 11 300Z M80 270 L131.75 298 Q80 290 28.25 298Z" fill="#1f5d3c"/>
+<path d="M0 330 Q80 314 160 330 Q80 320 0 330Z M80 300 L140.0 328 Q80 320 20.0 328Z" fill="#2a7048"/>
+<circle class="bulb" cx="72.5" cy="145.0" r="2.6" fill="#ff4f3a" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="80.0" cy="143.0" r="2.6" fill="#ffc93c" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="87.5" cy="145.0" r="2.6" fill="#4fc3f7" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="65.0" cy="175.5" r="2.6" fill="#ffc93c" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="75.0" cy="173.3" r="2.6" fill="#4fc3f7" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="85.0" cy="173.3" r="2.6" fill="#ffffff" style="animation-delay:1.05s"/>
+<circle class="bulb" cx="95.0" cy="175.5" r="2.6" fill="#7be08a" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="57.0" cy="205.8" r="2.6" fill="#4fc3f7" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="68.5" cy="203.8" r="2.6" fill="#ffffff" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="80.0" cy="203.0" r="2.6" fill="#7be08a" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="91.5" cy="203.8" r="2.6" fill="#ff4f3a" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="103.0" cy="205.8" r="2.6" fill="#ffc93c" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="48.7" cy="236.0" r="2.6" fill="#ffffff" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="61.2" cy="234.2" r="2.6" fill="#7be08a" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="73.7" cy="233.1" r="2.6" fill="#ff4f3a" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="86.3" cy="233.1" r="2.6" fill="#ffc93c" style="animation-delay:1.05s"/>
+<circle class="bulb" cx="98.8" cy="234.2" r="2.6" fill="#4fc3f7" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="111.3" cy="236.0" r="2.6" fill="#ffffff" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="40.2" cy="266.1" r="2.6" fill="#7be08a" style="animation-delay:1.05s"/>
+<circle class="bulb" cx="53.5" cy="264.5" r="2.6" fill="#ff4f3a" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="66.7" cy="263.4" r="2.6" fill="#ffc93c" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="80.0" cy="263.0" r="2.6" fill="#4fc3f7" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="93.3" cy="263.4" r="2.6" fill="#ffffff" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="106.5" cy="264.5" r="2.6" fill="#7be08a" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="119.8" cy="266.1" r="2.6" fill="#ff4f3a" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="31.7" cy="296.2" r="2.6" fill="#ff4f3a" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="45.5" cy="294.8" r="2.6" fill="#ffc93c" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="59.3" cy="293.7" r="2.6" fill="#4fc3f7" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="73.1" cy="293.1" r="2.6" fill="#ffffff" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="86.9" cy="293.1" r="2.6" fill="#7be08a" style="animation-delay:1.05s"/>
+<circle class="bulb" cx="100.7" cy="293.7" r="2.6" fill="#ff4f3a" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="114.5" cy="294.8" r="2.6" fill="#ffc93c" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="128.3" cy="296.2" r="2.6" fill="#4fc3f7" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="23.1" cy="326.3" r="2.6" fill="#ffc93c" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="37.3" cy="325.0" r="2.6" fill="#4fc3f7" style="animation-delay:1.05s"/>
+<circle class="bulb" cx="51.6" cy="323.9" r="2.6" fill="#ffffff" style="animation-delay:1.26s"/>
+<circle class="bulb" cx="65.8" cy="323.2" r="2.6" fill="#7be08a" style="animation-delay:0.00s"/>
+<circle class="bulb" cx="80.0" cy="323.0" r="2.6" fill="#ff4f3a" style="animation-delay:0.21s"/>
+<circle class="bulb" cx="94.2" cy="323.2" r="2.6" fill="#ffc93c" style="animation-delay:0.42s"/>
+<circle class="bulb" cx="108.4" cy="323.9" r="2.6" fill="#4fc3f7" style="animation-delay:0.63s"/>
+<circle class="bulb" cx="122.7" cy="325.0" r="2.6" fill="#ffffff" style="animation-delay:0.84s"/>
+<circle class="bulb" cx="136.9" cy="326.3" r="2.6" fill="#7be08a" style="animation-delay:1.05s"/>
+<path d="M80 104 l4 9 h10 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 h10z" fill="#ffc93c"/>
+<g stroke="#7a8f3a" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M24 352 q-4 -18 -10 -26 M28 352 q2 -20 8 -28 M32 352 q6 -14 16 -20"/><path d="M604 344 q-4 -16 -12 -24 M608 344 q2 -18 8 -26 M612 344 q6 -12 14 -18"/></g>
+<line x1="452" y1="266" x2="460" y2="362" stroke="#6b4428" stroke-width="3.5"/>
+<path d="M398 282 Q450 232 508 276 Q494 286 480 280 Q466 290 452 282 Q438 290 425 283 Q412 289 398 282Z" fill="#ff4f3a"/>
+<path d="M451 256 Q430 266 425 283 Q438 290 452 282Z M451 256 Q472 264 480 280 Q494 286 508 276 Q480 252 451 256Z" fill="#fff"/>
+<path d="M398 282 Q412 289 425 283 Q438 290 452 282 Q466 290 480 280 Q494 286 508 276" stroke="#ffc93c" stroke-width="2.5" stroke-dasharray="3 3" fill="none"/>
+<path d="M380 372 L500 362 L528 388 L400 398Z" fill="#4fc3f7"/><path d="M393 384 L514 374 M397 392 L520 382" stroke="#fff" stroke-width="4"/>
+<rect x="486" y="338" width="44" height="26" rx="4" fill="#1e88e5"/><rect x="483" y="333" width="50" height="9" rx="4" fill="#fff"/><rect x="500" y="347" width="16" height="4" rx="2" fill="#fff" opacity=".7"/>
+<g transform="rotate(-12 350 372)"><ellipse cx="344" cy="372" rx="7" ry="15" fill="#ff4f3a"/><ellipse cx="364" cy="374" rx="7" ry="15" fill="#2a7048"/><path d="M340 368 l4 -8 l4 8 M360 370 l4 -8 l4 8" stroke="#fff" stroke-width="2" fill="none"/></g>
+<g transform="translate(150 214) scale(1.18)"><g class="santa">
+<ellipse cx="52" cy="121" rx="46" ry="4" fill="#000" opacity=".15"/>
+<path d="M2 112 C20 104 34 96 42 84 C38 70 40 54 48 44 C52 36 55 30 58 25 C60 19 66 16 71 18 C77 20 82 24 86 29 C84 33 78 34 72 33 C70 38 68 44 67 48 C70 52 76 56 78 60 L75 62 C72 60 69 60 68 62 C68 70 70 78 72 86 C74 94 70 104 68 110 L94 114 Q96 118 92 119 L50 119 C46 118 44 116 42 114 C30 116 14 117 2 116 Z" fill="#9a5733"/>
+<ellipse cx="50" cy="98" rx="24" ry="20" fill="#9a5733"/><path d="M34 90 Q46 80 62 92" stroke="#7a4325" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M67 50 C70 60 70 72 70 84 C64 80 60 66 62 54Z" fill="#d49a6c" opacity=".75"/><path d="M84 30 l3 -1" stroke="#1a0f08" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="76" cy="24" r="1.8" fill="#1a0f08"/>
+<path d="M62 22 Q58 4 63 -4 Q68 4 68 21Z" fill="#9a5733"/><path d="M63 18 Q61 6 63.5 0" stroke="#5e3016" stroke-width="2" fill="none"/>
+<path d="M68 21 Q68 4 75 -2 Q78 8 74 22Z" fill="#8a4c2b"/><path d="M71 18 Q71 7 74.5 2" stroke="#5e3016" stroke-width="2" fill="none"/>
+<g transform="translate(-9 2) rotate(-14 62 16)">
+<path d="M53 23 C52 12 58 6 66 8 C71 10 73 16 72 21Z" fill="#e63b2e"/>
+<path d="M60 9 Q47 0 39 12 L43 14 Q49 7 58 13Z" fill="#e63b2e"/>
+<circle cx="39" cy="13" r="4" fill="#fff"/>
+<path d="M51 23 Q62 17 74 21" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
 </g>
-<path d="M420 230 L470 150 L560 160 L640 190 V240 Q540 236 420 230Z" fill="#2f6e4f"/>
-<rect x="520" y="92" width="22" height="70" fill="#fff"/>
-<rect x="520" y="110" width="22" height="10" fill="#ff4f3a"/>
-<rect x="520" y="134" width="22" height="10" fill="#ff4f3a"/>
-<path d="M514 92 H548 L531 74Z" fill="#ff4f3a"/>
-<rect x="525" y="80" width="12" height="12" fill="#ffc93c"/>
-<g class="santa"><g fill="#a0522d">
-<path d="M118 284 Q70 288 40 276 Q38 272 44 272 Q80 280 118 276Z"/>
-<ellipse cx="132" cy="250" rx="20" ry="34" transform="rotate(-18 132 250)"/>
-<ellipse cx="128" cy="276" rx="26" ry="14"/>
-<ellipse cx="138" cy="290" rx="26" ry="5"/>
-<ellipse cx="152" cy="212" rx="15" ry="10" transform="rotate(18 152 212)"/>
-<ellipse cx="140" cy="198" rx="4" ry="11" transform="rotate(-20 140 198)"/>
-<ellipse cx="147" cy="197" rx="4" ry="11" transform="rotate(5 147 197)"/>
-<path d="M146 236 q14 6 16 16" stroke="#a0522d" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g></g>
 </g>
-<circle cx="155" cy="208" r="2.5" fill="#2b1a0e"/><circle cx="166" cy="216" r="2.5" fill="#2b1a0e"/>
-<path d="M134 200 Q146 168 176 172 Q186 176 180 188 L160 202Z" fill="#ff4f3a"/>
-<path d="M132 201 Q148 194 162 203" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-<circle cx="182" cy="188" r="6" fill="#fff"/></g>
-<path d="M220 300 l8 -24 l8 24 M228 276 v-6" stroke="#2f9e6e" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M228 262 l3 7 h7 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 h7z" fill="#ffc93c"/>
-<g fill="#fff" opacity=".9"><path d="M300 270 q10 -6 20 0 q10 -6 20 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M360 300 q10 -6 20 0 q10 -6 20 0" stroke="#0b6fa6" stroke-width="3" fill="none"/></g>
-<path d="M60 90 l12 -6 l12 6 M100 70 l9 -5 l9 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
 </svg>
 </div>
 </header>
@@ -148,7 +206,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .stop p{margin:4px 0 8px;color:var(--mute)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--sand);color:var(--ink)}
-.tag.roo{background:#a0522d;color:#fff}.tag.gf{background:var(--leaf);color:#fff}.tag.book{background:var(--red);color:#fff}.tag.beach{background:#0b6fa6;color:#fff}
+.tag.roo{background:#a0522d;color:#fff}.tag.run{background:var(--sun);color:#1a1300}.tag.book{background:var(--red);color:#fff}.tag.beach{background:#0b6fa6;color:#fff}
 .ppl{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .ppl i{font-style:normal;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
 .plan-b{margin-top:18px;border-radius:18px;padding:16px 18px;background:var(--sand);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
@@ -215,65 +273,68 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 
 <script>
 {
-const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids'};
-const ALL=['sara','ben','sally','aimee','kids'],DAYTIME=['sara','ben','sally','kids'];
+const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids',nanny:'Nanny',poppy:'Poppy'};
+const ALL=['sara','ben','sally','aimee','kids'],DAYTIME=['sara','ben','sally','kids'],FAM=[...ALL,'nanny','poppy'];
 const D=[
 {id:'sun-20',sl:['Barbie',"A barbecue. And they're prawns on the barbie, never shrimp."],d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara flies in from New Zealand. An easy, sunny first day with a swim, a lookout and prawns.',stops:[
 {t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ from New Zealand. Allow time for customs, so think out by around midday.',w:['ben','sally','kids','sara']},
 {t:'1:30 pm',n:'Lunch and unpack at home',b:'Nothing scheduled, just settle in.',w:ALL},
 {t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm.',w:ALL,g:['beach']},
 {t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
-{t:'7:45 pm',n:'Prawns on the barbie + outdoor movie',b:'BBQ, salads and the projector in the backyard.',w:ALL,g:['gf']}],
+{t:'7:45 pm',n:'Prawns on the barbie + outdoor movie',b:'BBQ, salads and the projector in the backyard.',w:ALL}],
 pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
-{id:'mon-21',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Mon 21',t:'Two Bays & yum cha',s:'An early trail run through roo country, the Cape Schanck cliffs, then trolley yum cha while Aimee is at work.',stops:[
-{t:'6:30 am',n:'Run Two Bays: Greens Bush to Cape Schanck',b:'About 10–14 km on a mostly rolling grassy trail. Go early for the best chance of wild kangaroos and cooler air.',w:['ben','sara'],g:['roo']},
-{t:'8:30 am',n:'Family meets at Cape Schanck lighthouse',b:'Car shuttle and pickup. Walk the boardwalk out to Pulpit Rock.',w:['sally','kids','ben','sara']},
-{t:'9:30 am',n:'Breakfast nearby, then home for a rest',b:'Shower, feet up.',w:DAYTIME},
-{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Aimee isn\'t there, so gluten isn\'t a problem.',w:DAYTIME},
-{t:'5:30 pm',n:'Backyard BBQ + movie',b:'Aimee home from work.',w:ALL,g:['gf']}],
-pb:'If it\'s over 32°C or there\'s a fire ban, shorten the run to Bushrangers Bay and back, or swap it with Saturday.'},
+{id:'mon-21',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Mon 21',t:'Run club, roos & yum cha',s:'Sara meets the local run club, hand-feeds kangaroos, then has trolley yum cha in Springvale.',stops:[
+{t:'5:15 am',n:'Run club, Olivers Hill',b:'Hill session with the crew until 6:30. Sara is welcome to come along and suffer.',w:['ben','sara'],g:['run']},
+{t:'9:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Free-roaming roos and wallabies to hand-feed, plus koalas, wombats and dingoes. 15 minutes from home.',w:DAYTIME,g:['roo']},
+{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables.',w:DAYTIME},
+{t:'3:30 pm',n:'Cool off at the beach',b:'Frankston or Seaford, whichever is quieter.',w:DAYTIME,g:['beach']},
+{t:'5:30 pm',n:'Backyard BBQ + movie',b:'Aimee home from work.',w:ALL}],
+pb:'Stinker of a day? Get to Moonlit at opening, have yum cha in the air-con, and leave the swim until late afternoon.'},
 {id:'tue-22',sl:['Roo',"A kangaroo. Also: 'roo bar', the metal guard on the front of a country ute."],d:'Tue 22',t:'Wilsons Prom',s:'The big wild day: granite peaks, squeaky white sand, wombats and roos. About 2.5 hours each way.',stops:[
 {t:'7:00 am',n:'Drive to Wilsons Promontory',b:'Leave early to beat the heat and the summer crowds. Kids optional, as it\'s a long day for small legs.',w:['ben','sara','sally','kids']},
 {t:'9:45 am',n:'Mt Oberon summit walk',b:'Views over the whole Prom. A shuttle runs to Telegraph Saddle in peak periods.',w:['ben','sara','sally']},
 {t:'12:30 pm',n:'Lunch at Tidal River',b:'Bring a picnic. The general store has been under renovation.',w:['ben','sara','sally','kids']},
 {t:'2:00 pm',n:'Squeaky Beach swim',b:'The sand really does squeak. Turquoise water and huge boulders.',w:['ben','sara','sally','kids'],g:['beach']},
 {t:'4:00 pm',n:'Prom Wildlife Walk',b:'Open grassland with wild kangaroos, emus and wombats in the late afternoon.',w:['ben','sara','sally','kids'],g:['roo']},
-{t:'7:30 pm',n:'Home, easy dinner with Aimee',b:'Takeaway or leftovers.',w:ALL,g:['gf']}],
-pb:'Heatwave or fire ban? Swap with Moonlit Sanctuary and a bay beach, and do Phillip Island\'s penguins one evening instead.'},
+{t:'7:30 pm',n:'Home, easy dinner with Aimee',b:'Takeaway or leftovers.',w:ALL}],
+pb:'Heatwave or fire ban? Swap with a bay beach day, and do Phillip Island\'s penguins one evening instead.'},
 {id:'wed-23',sl:['Arvo',"Afternoon. As in, 'carols this arvo'."],d:'Wed 23',t:'City day & carols',s:'Laneways, Christmas windows and Thai food in the city, then carols at the Music Bowl.',stops:[
+{t:'5:15 am',n:'Run club, Olivers Hill',b:'Until 6:30. Back in time for brekkie and the train.',w:['ben','sara'],g:['run']},
 {t:'9:30 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAYTIME},
 {t:'10:30 am',n:'Degraves St + Hosier Lane',b:'Coffee in the laneways and street art.',w:DAYTIME},
 {t:'11:30 am',n:'Myer Christmas windows, Bourke St',b:'A Melbourne tradition, and the kids\' favourite.',w:DAYTIME},
-{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Proper Thai, with gluten-free options at both if Aimee meets us later.',w:DAYTIME,g:['gf','book']},
+{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Proper Thai, which Sara says she can\'t really get in the US.',w:DAYTIME,g:['book']},
 {t:'2:00 pm',n:'Royal Botanic Gardens',b:'Shade, lawns and space for the kids to run off lunch, right beside the Music Bowl.',w:DAYTIME},
 {t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Picnic rug, hats, sunscreen, water. Aimee joins after work if she can.',w:ALL},
 {t:'Evening',n:'Train home',b:'Tired kids, happy adults.',w:ALL}],
 pb:'Rain? Swap the gardens for the NGV (free entry) on St Kilda Rd, next to the Music Bowl.'},
-{id:'thu-24',sl:['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],d:'Thu 24',t:'Dolphins & Christmas Eve',s:'The kids head into the city for Elf. Sally and Sara get a day for themselves, and everyone is home for the Santa run.',stops:[
-{t:'Morning',n:'Kids to Elf the Musical with Nan and Pop',b:'In the city.',w:['kids']},
-{t:'8:00 am',n:'Sally + Sara: swim with wild dolphins',b:'Polperro from Sorrento pier. Wild bottlenose dolphins and fur seals. About 3 hours on the water.',w:['sally','sara'],g:['book','beach']},
-{t:'1:30 pm',n:'Sally + Sara: Peninsula Hot Springs',b:'Hilltop pool and a slow soak afterwards.',w:['sally','sara'],g:['book']},
+{id:'thu-24',sl:['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],d:'Thu 24',t:'Christmas Eve',s:'The kids head into the city for Elf. Sally and Sara get a free day to themselves, and everyone is home for the Santa run.',stops:[
+{t:'Morning',n:'Kids to Elf the Musical with Nanny and Poppy',b:'A big day in the city.',w:['kids','nanny','poppy']},
+{t:'All day',n:'Sally + Sara: free time',b:'A day for the two of them, their pick. Beach, shops, wineries, a long lunch, or nothing at all.',w:['sally','sara']},
 {t:'Daytime',n:'Ben: Christmas prawn run + prep',b:'Collect the seafood, stock the esky, make the pavlova.',w:['ben']},
-{t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL,g:['gf']},
+{t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
 {t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
-pb:'Bay too rough for the dolphin boat? The operator will reschedule, so make it a spa-only day.'},
-{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a swim, seafood and backyard cricket.',stops:[
-{t:'Early',n:'Presents',b:'Kids up at dawn, no doubt.',w:ALL},
+pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'},
+{id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: run club, presents, a swim, seafood and backyard cricket.',stops:[
+{t:'5:15 am',n:'Christmas morning run club, Olivers Hill',b:'Until 6:30. Santa hats encouraged. Home before the kids wake up, hopefully.',w:['ben','sara'],g:['run']},
+{t:'7:00 am',n:'Presents',b:'Kids up at dawn, no doubt.',w:ALL},
 {t:'10:00 am',n:'Christmas morning swim',b:'Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
-{t:'1:00 pm',n:'Christmas lunch',b:'Prawns, cold meats, salads, pavlova. All naturally gluten-free.',w:ALL,g:['gf']},
-{t:'Afternoon',n:'Backyard cricket',b:'Sara learns the rules, roughly.',w:ALL},
+{t:'1:00 pm',n:'Christmas lunch',b:'Prawns, cold meats, salads, pavlova.',w:FAM},
+{t:'Afternoon',n:'Backyard cricket',b:'Sara learns the rules, roughly. Poppy umpires.',w:FAM},
 {t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
 pb:'Too hot? Swap the afternoon cricket for the sprinkler and an ice-block run.'},
-{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Roos & recovery',s:'A slow Boxing Day: hand-feed kangaroos 15 minutes from home, then a lazy beach.',stops:[
-{t:'9:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Open every day except Christmas Day. Free-roaming roos and wallabies to hand-feed, plus koalas and dingoes.',w:ALL,g:['roo']},
-{t:'Afternoon',n:'Mount Martha or Mothers Beach',b:'Bay swim, fish and chips. Boxing Day Test on the radio.',w:ALL,g:['beach']},
-{t:'Evening',n:'Farewell BBQ + movie',b:'Last night together.',w:ALL,g:['gf']}],
-pb:'If Monday\'s run got moved, this is the morning for it.'},
+{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Two Bays & Boxing Day',s:'A trail run through roo country, the Cape Schanck cliffs, then a lazy Boxing Day at the beach. Aimee\'s off, so she comes too.',stops:[
+{t:'6:30 am',n:'Run Two Bays: Greens Bush to Cape Schanck',b:'About 10–14 km on a mostly rolling grassy trail. Go early for the best chance of wild kangaroos and cooler air.',w:['ben','sara'],g:['roo']},
+{t:'8:30 am',n:'Everyone meets at Cape Schanck lighthouse',b:'Car shuttle and pickup. Walk the boardwalk out to Pulpit Rock.',w:ALL},
+{t:'10:30 am',n:'Sorrento back beach rock pools',b:'Ocean rock pools to explore, then fish and chips on the bay side.',w:ALL,g:['beach']},
+{t:'Afternoon',n:'Lazy bay swim at Mothers Beach',b:'Boxing Day Test on the radio.',w:ALL,g:['beach']},
+{t:'Evening',n:'Farewell BBQ + movie',b:'Last night together.',w:ALL}],
+pb:'Over 32°C or a fire ban? Cut the run to Bushrangers Bay and back from the lighthouse.'},
 {id:'sun-27',sl:['Hooroo','Goodbye, see you later. Come back soon, Sara.'],d:'Sun 27',t:'Farewell',s:'Sara heads home. Flight time to come.',stops:[
 {t:'TBC',n:'Airport run',b:'Allow about 75 minutes to the airport from Frankston on a Sunday, plus international check-in time.',w:['ben','sara']}],
 pb:''}];
 
-const TAG={roo:'Kangaroos',gf:'GF-friendly',book:'Book ahead',beach:'Beach'};
+const TAG={roo:'Kangaroos',run:'Run club',book:'Book ahead',beach:'Beach'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=0,filt=null;
 try{const h=location.hash.slice(1);const i=D.findIndex(x=>x.id===h);if(i>=0)cur=i}catch(e){}
@@ -290,7 +351,7 @@ const day=document.getElementById('day');
 function render(){
 const x=D[cur];
 day.innerHTML=`<div class="dhead"><div><h2>${x.d} Dec · ${esc(x.t)}</h2><p>${esc(x.s)}</p></div><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>
-<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(s.w.length===5?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
+<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone',...s.w.filter(k=>!ALL.includes(k)).map(k=>P[k])]:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
 <button class="word" id="word" aria-expanded="false"><span class="star">★</span><span><small>Aussie word of the day</small><b>${esc(x.sl[0])}</b><small class="h">Tap for the translation</small><small class="m">${esc(x.sl[1])}</small></span><em>Strine</em></button>
 ${x.pb?`<div class="plan-b"><div class="ico">B</div><div><b>Plan B</b><br>${esc(x.pb)}</div></div>`:''}`;
 document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.length-1;
@@ -302,11 +363,11 @@ window.addEventListener('hashchange',()=>{const i=D.findIndex(x=>x.id===location
 render();
 
 const C=[
-['polperro','Polperro dolphin swim','Thu 24, 8am from Sorrento pier. Sally + Sara. Bookings essential.'],
-['springs','Peninsula Hot Springs','Thu 24, afternoon session. Sells out over Christmas.'],
-['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain, for 5.'],
+['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
+['moonlit','Moonlit Sanctuary','Mon 21, 9:30am opening. Buy roo food at the gate.'],
 ['prawns','Christmas seafood order','Pre-order prawns for Christmas Eve pickup.'],
-['shuttle','Two Bays shuttle car','Mon 21. Drop at Greens Bush, pick up at Cape Schanck.'],
+['shuttle','Two Bays shuttle car','Sat 26. Drop at Greens Bush, pick up at Cape Schanck.'],
+['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
 ['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
 const ck=document.getElementById('checks');let saved={};
 try{saved=JSON.parse(localStorage.getItem('sara-xmas-checks')||'{}')}catch(e){}
@@ -317,9 +378,9 @@ ck.addEventListener('change',e=>{saved[e.target.dataset.k]=e.target.checked;try{
 prog();
 
 document.getElementById('roos').innerHTML=[
-['Mon 21 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70],
+['Mon 21 · Moonlit Sanctuary','Free-roaming and hand-fed. Basically guaranteed.',100],
 ['Tue 22 · Wilsons Prom Wildlife Walk','Wild roos, emus and wombats grazing in the late afternoon.',85],
-['Sat 26 · Moonlit Sanctuary','Free-roaming and hand-fed. Basically guaranteed.',100]
+['Sat 26 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70]
 ].map(([a,b,p])=>`<div class="roo"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
 
 document.getElementById('tips').innerHTML=[
