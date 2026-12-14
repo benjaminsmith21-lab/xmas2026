@@ -317,10 +317,10 @@ pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
 {t:'6:15 pm',n:'Home, easy dinner with Aimee',b:'About 75 minutes home. Takeaway or leftovers.',w:CORE}],
 pb:'Catastrophic fire danger day? Stay out of the hills. Swap for a bay beach and Moonlit.'},
 {id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays & yum cha',s:'An early trail run through roo country, the Cape Schanck cliffs, then everyone heads to trolley yum cha.',stops:[
-{t:'5:45 am',n:'Pick a Two Bays plan',b:'Option A, point to point from Greens Bush to Cape Schanck: needs a drop-off, from Nanny and Poppy if they\'re up for it, or Sally drives instead of running. Option B, out and back from the Greens Bush car park to the dam: no car shuffle, and Ben saw heaps of roos there last time.',w:['ben','sally','sara']},
-{t:'6:15 am',n:'Run Two Bays through Greens Bush',b:'Mostly rolling grassy trail. An early start gives the best chance of wild kangaroos and cooler air.',w:['ben','sally','sara'],g:['roo']},
-{t:'8:15 am',n:'Cape Schanck lighthouse + Pulpit Rock boardwalk',b:'Option A finishes here. On option B it\'s a short drive from Greens Bush. Kids come with whoever isn\'t running.',w:DAY},
-{t:'10:00 am',n:'Home for a shower and a rest',b:'Feet up.',w:DAY},
+{t:'6:30 am',n:'Leave home: pick a Two Bays plan',b:'Allow about 45 minutes down the Peninsula, with holiday traffic already building in Christmas week. Option A, point to point from Greens Bush to Cape Schanck: needs a drop-off, from Nanny and Poppy if they\'re up for it, or Sally drives instead of running. Option B, out and back from the Greens Bush car park to the dam: no car shuffle, and Ben saw heaps of roos there last time.',w:['ben','sally','sara']},
+{t:'7:15 am',n:'Run Two Bays through Greens Bush',b:'Mostly rolling grassy trail. Ben\'s 7:15 starts have always turned up heaps of roos. Carry water, because it warms up fast.',w:['ben','sally','sara'],g:['roo']},
+{t:'9:15 am',n:'Cape Schanck lighthouse + Pulpit Rock boardwalk',b:'Option A finishes here. On option B it\'s a short drive from Greens Bush. Kids come with whoever isn\'t running.',w:DAY},
+{t:'10:45 am',n:'Home for a shower and a rest',b:'Feet up.',w:DAY},
 {t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Great after a long run.',w:DAY},
 {t:'Afternoon',n:'Nothing planned',b:'Nap, pool or a lazy swim. Big days coming.',w:DAY},
 {t:'5:30 pm',n:'Backyard BBQ + movie',b:'Aimee home from work.',w:ALL}],
@@ -496,7 +496,7 @@ const C=[
 ['moonlit','Moonlit night tour','Sat 26 at dusk. Places are limited. Check the start time and that it suits a 4-year-old.'],
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
 ['prawns','Christmas seafood order','Pre-order prawns for Ben\'s 7:30am Christmas Eve pickup.'],
-['shuttle','Two Bays plan','Tue 22. Ask Nanny + Poppy about a 5:45am drop-off. If not, run out and back to the dam, or Sally drives.'],
+['shuttle','Two Bays plan','Tue 22. Ask Nanny + Poppy about a 6:30am drop-off. If not, run out and back to the dam, or Sally drives.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
 ['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
 const ck=document.getElementById('checks');let saved={};
@@ -509,7 +509,7 @@ prog();
 
 document.getElementById('roos').innerHTML=[
 ['Mon 21 · Healesville Sanctuary','Kangaroo Country, plus koalas and the platypus. Guaranteed.',100],
-['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. Best at dawn.',70],
+['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. Plenty around on Ben\'s 7:15 starts.',70],
 ['Sat 26 · Moonlit night tour','Free-roaming and awake after dark. Basically guaranteed.',100]
 ].map(([a,b,p])=>`<div class="rw"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
 
