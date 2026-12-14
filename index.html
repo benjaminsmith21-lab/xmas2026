@@ -231,12 +231,14 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .plan-b{margin-top:18px;border-radius:18px;padding:16px 18px;background:var(--sand);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
 .plan-b b{font-family:Archivo,sans-serif}
 .plan-b .ico{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 18px Archivo,sans-serif}
-.word{margin-top:18px;border:0;width:100%;text-align:start;border-radius:18px;padding:16px 18px;background:var(--leaf);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px}
-.word .star{font:900 26px/1 Archivo,sans-serif;color:var(--sun)}
-.word b{font:900 22px/1.1 Archivo,sans-serif;display:block}
+.talk{margin-top:22px;background:var(--leaf);border-radius:20px;padding:18px}
+.talk h3{color:#fff;font-size:22px;font-weight:900;margin:0 0 12px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.word{border:0;text-align:start;border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.14);color:#fff;min-height:64px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.word[aria-expanded=true]{background:#fff;color:var(--ink)}
+.word b{font:900 21px/1.15 Archivo,sans-serif}
 .word small{font-size:14px;opacity:.85}
-.word .m{display:none}.word[aria-expanded=true] .m{display:block}.word[aria-expanded=true] .h{display:none}
-.word em{font-style:normal;font-size:13px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 10px}
+.word .m{display:none;opacity:1;font-size:15px}.word[aria-expanded=true] .m{display:block}.word[aria-expanded=true] .h{display:none}
 .bunt{display:block;width:100%;height:34px}
 @media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
@@ -461,6 +463,15 @@ ${gulls([[300,160,1],[330,146,.8]],'#5a4a6a')}
 ${[0,1,2,3,4,5].map(i=>`<ellipse cx="${340+i*34}" cy="${372-i*6+(i%2)*6}" rx="5" ry="3" fill="#e0b977"/>`).join('')}`,'Farewell at sunrise: a plane climbs over the bay trailing a Hooroo, Sara banner, with a heart drawn in the sand and a pair of thongs left behind')
 };
 
+const SL={
+'sun-20':[['Snag','A sausage. Best served on one slice of white bread with fried onions and tomato sauce.'],['Bottle-o','The bottle shop, where you buy grog (alcohol). Some even have a drive-through.'],["She'll be right","It'll all work out fine. Roughly the national motto."]],
+'mon-21':[['Hard yakka','Hard work. Like 14 km of trail before breakfast.'],['Chockers','Absolutely packed. See: Gold Leaf at 12:30.'],['Rack off','Go away. Usually said to the seagulls going for your dumplings.']],
+'tue-22':[['Woop Woop','The middle of nowhere. The Prom is a bit Woop Woop, in the best way.'],['Fair dinkum','Genuine, the real deal. Also a question: "Fair dinkum? The sand squeaks?"'],['Bogged','Stuck, usually a car in sand or mud. Also how you feel after a big lunch.']],
+'wed-23':[['Hook turn',"A Melbourne-only road rule: to turn right in the city, you wait in the LEFT lane so the trams can pass. Locals hate it too."],['Arvo',"Afternoon. As in, 'carols this arvo'."],['Maccas',"McDonald's. Every Aussie kid's road-trip reward."]],
+'thu-24':[['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],['Prezzies','Presents. Australians shorten everything and add -ie or -o.'],['Flat out like a lizard drinking','Extremely busy. See: Ben on Christmas Eve.']],
+'fri-25':[['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],['Sanger','A sandwich. Christmas leftovers are mostly ham sangers by 4pm.'],['Budgie smugglers','Tight men\'s swimming briefs. You will see some at the beach. Sorry.']],
+'sat-26':[['Seedy','Hungover and fragile. The standard Boxing Day condition.'],['Sook','A whinger or crybaby. Usually a tired kid after a late night tour.'],['Daggy','Uncool, but in an endearing way. Christmas jumpers, socks with thongs.']],
+'sun-27':[['Hooroo','Goodbye, see you later.'],['Ta','Thanks. One syllable, very efficient.'],['Too easy','No problem at all. Come back any time, Sara.']]};
 const TAG={roo:'Kangaroos',run:'Run club',book:'Book ahead',beach:'Beach'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=0,filt=null;
@@ -476,13 +487,13 @@ const x=D[cur];
 day.innerHTML=`<div class="dhead"><div><h2>${x.d} Dec · ${esc(x.t)}</h2><p>${esc(x.s)}</p><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>${SC[x.id]||''}</div>
 <label class="pick">Show me <select id="who">${['',...Object.keys(P)].map(k=>`<option value="${k}"${(filt||'')===k?' selected':''}>${k?P[k]:'Everyone'}</option>`).join('')}</select></label>${filt&&!x.stops.some(s=>s.w.includes(filt))?`<p class="none">Nothing planned for ${P[filt]} today.</p>`:''}
 <ol class="stops">${x.stops.filter(s=>!filt||s.w.includes(filt)).map(s=>`<li class="stop"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
-<button class="word" id="word" aria-expanded="false"><span class="star">★</span><span><small>Aussie word of the day</small><b>${esc(x.sl[0])}</b><small class="h">Tap for the translation</small><small class="m">${esc(x.sl[1])}</small></span><em>Strine</em></button>
+<section class="talk"><h3>Talk like a local</h3><div class="words">${(SL[x.id]||[]).map(([w,m])=>`<button class="word" aria-expanded="false"><b>${esc(w)}</b><small class="h">Tap to translate</small><small class="m">${esc(m)}</small></button>`).join('')}</div></section>
 ${x.pb?`<div class="plan-b"><div class="ico">B</div><div><b>Plan B</b><br>${esc(x.pb)}</div></div>`:''}`;
 document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.length-1;
 }
 function go(i){if(i<0||i>=D.length)return;cur=i;for(const [j,b] of [...days.children].entries())b.setAttribute('aria-selected',j===i);days.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});try{history.replaceState(null,'','#'+D[i].id)}catch(e){}render()}
 day.addEventListener('change',e=>{if(e.target.id==='who'){filt=e.target.value||null;render();document.getElementById('who').focus()}});
-day.addEventListener('click',e=>{const w=e.target.closest('#word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
+day.addEventListener('click',e=>{const w=e.target.closest('.word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 window.addEventListener('hashchange',()=>{const i=D.findIndex(x=>x.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
 render();
