@@ -212,15 +212,9 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 .dhead p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
-.crewh{font-size:22px;font-weight:900;margin:0}
-.crews{margin:2px 0 12px;color:var(--mute);font-size:15px}
-.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:26px}
-.crew button{text-align:start;border:2px solid var(--line);border-top:6px solid var(--pc);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;min-height:44px;display:flex;flex-direction:column;justify-content:flex-start}
-.crew button b{font:900 17px/1.2 Archivo,sans-serif;display:block;margin-bottom:6px}
-.crew ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;line-height:1.35}
-.crew li span{font-weight:700;color:var(--mute);font-size:13px;display:block}
-.crew button[aria-pressed=true]{border-color:var(--pc);box-shadow:0 0 0 3px var(--pc) inset}
-.stop.on{border-color:var(--pc);box-shadow:inset 5px 0 0 var(--pc)}
+.pick{display:inline-flex;align-items:center;gap:10px;font:700 16px Archivo,sans-serif;margin:0 0 16px;background:var(--sand);border-radius:14px;padding:8px 10px 8px 16px}
+.pick select{font:600 16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 36px 0 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.none{color:var(--mute);margin:0 0 16px}
 .stops{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .stop{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:opacity .2s}
 .stop.dim{opacity:.28}
@@ -480,14 +474,15 @@ const day=document.getElementById('day');
 function render(){
 const x=D[cur];
 day.innerHTML=`<div class="dhead"><div><h2>${x.d} Dec · ${esc(x.t)}</h2><p>${esc(x.s)}</p><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>${SC[x.id]||''}</div>
-<h3 class="crewh">Who's doing what</h3><p class="crews">Tap someone to highlight their day.</p><div class="crew">${Object.keys(P).map(k=>{const it=x.stops.filter(s=>s.w.includes(k));return `<button aria-pressed="${filt===k}" data-k="${k}" style="--pc:${PC[k]}"><b>${P[k]}</b><ul>${it.length?it.map(s=>`<li><span>${esc(s.t)}</span> ${esc(s.n.replace(/^(Ben|Adults|Sally \+ Sara): (.)/,(m,a,c)=>c.toUpperCase()))}</li>`).join(''):'<li>Nothing planned</li>'}</ul></button>`}).join('')}</div>
-<ol class="stops">${x.stops.map(s=>`<li class="stop${filt&&!s.w.includes(filt)?' dim':''}${filt&&s.w.includes(filt)?' on':''}" style="--pc:${filt?PC[filt]:'transparent'}"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
+<label class="pick">Show me <select id="who">${['',...Object.keys(P)].map(k=>`<option value="${k}"${(filt||'')===k?' selected':''}>${k?P[k]:'Everyone'}</option>`).join('')}</select></label>${filt&&!x.stops.some(s=>s.w.includes(filt))?`<p class="none">Nothing planned for ${P[filt]} today.</p>`:''}
+<ol class="stops">${x.stops.filter(s=>!filt||s.w.includes(filt)).map(s=>`<li class="stop"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone']:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
 <button class="word" id="word" aria-expanded="false"><span class="star">★</span><span><small>Aussie word of the day</small><b>${esc(x.sl[0])}</b><small class="h">Tap for the translation</small><small class="m">${esc(x.sl[1])}</small></span><em>Strine</em></button>
 ${x.pb?`<div class="plan-b"><div class="ico">B</div><div><b>Plan B</b><br>${esc(x.pb)}</div></div>`:''}`;
 document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.length-1;
 }
 function go(i){if(i<0||i>=D.length)return;cur=i;for(const [j,b] of [...days.children].entries())b.setAttribute('aria-selected',j===i);days.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});try{history.replaceState(null,'','#'+D[i].id)}catch(e){}render()}
-day.addEventListener('click',e=>{const cb=e.target.closest('.crew button');if(cb){filt=filt===cb.dataset.k?null:cb.dataset.k;render();return}const w=e.target.closest('#word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
+day.addEventListener('change',e=>{if(e.target.id==='who'){filt=e.target.value||null;render();document.getElementById('who').focus()}});
+day.addEventListener('click',e=>{const w=e.target.closest('#word');if(w)w.setAttribute('aria-expanded',w.getAttribute('aria-expanded')!=='true');if(e.target.id==='pv')go(cur-1);if(e.target.id==='nx')go(cur+1)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 window.addEventListener('hashchange',()=>{const i=D.findIndex(x=>x.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
 render();
