@@ -289,6 +289,8 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 .sal .stags{display:flex;gap:6px;flex-wrap:wrap}
 .sal .stags span{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--sand)}
 .sal .stags .fav{background:var(--red);color:#fff}
+.sal .stags .gl.yes{background:#7a1f1f;color:#fff}.sal .stags .gl.check{background:#ffe2a8;color:#5a3a00}.sal .stags .gl.no{background:#d9f2e3;color:#1f5a38}
+.gnote{margin:0;font-size:14px;border-left:3px solid #e0a800;padding-left:8px}
 .sal label{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;font-weight:600}
 .sal select{font:500 15px Figtree,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;width:100%}
 .sal.picked{box-shadow:0 0 0 3px var(--leaf)}
@@ -527,18 +529,18 @@ render();
 
 const SAL=[
 ['Watermelon, feta & mint','Watermelon, feta, mint, red onion, lime, a little olive oil.','Assemble at the last minute so the watermelon doesn\'t weep.',['Ben\'s favourite','No cooking'],'#ff4f3a'],
-['Grilled peach & ham','Peaches charred on the barbie, shaved Christmas ham, rocket, burrata or goat\'s cheese, honey and balsamic.','Leftover ham makes it a Boxing Day hero.',['Ben\'s favourite','Uses the BBQ'],'#ff9a5a'],
+['Grilled peach & ham','Peaches charred on the barbie, shaved Christmas ham, rocket, burrata or goat\'s cheese, honey and balsamic.','Leftover ham makes it a Boxing Day hero.',['Ben\'s favourite','Uses the BBQ'],'#ff9a5a',['check','Check the ham, and skip balsamic glaze if it\'s thickened.']],
 ['Prawn, mango & avocado','Cooked prawns, mango, avocado, red onion, coriander, chilli, lime juice.','The Aussie Christmas lunch salad. Peel the prawns in the morning.',['Christmas','No cooking'],'#ff7a45'],
-['Mango & avocado with lime','Mango, avocado, cucumber, red onion, coriander, chilli, lime and fish sauce.','Peak mango season. Cut the mango cheeks into cubes, hedgehog style.',['Summer','No cooking'],'#ffc93c'],
+['Mango & avocado with lime','Mango, avocado, cucumber, red onion, coriander, chilli, lime and fish sauce.','Peak mango season. Cut the mango cheeks into cubes, hedgehog style.',['Summer','No cooking'],'#ffc93c',['check','Check the fish sauce label, as a few brands add wheat.']],
 ['Strawberry, spinach & feta','Baby spinach, the picked strawberries, feta, toasted almonds, balsamic.','Uses the strawberries from Thursday\'s picking.',['Summer','No cooking'],'#d72638'],
-['Pumpkin, pearl couscous & feta','Roast pumpkin, pearl couscous, baby spinach, feta, pepitas, lemon.','Make it the day before. It\'s better after a night in the fridge.',['Make ahead'],'#e0862b'],
+['Pumpkin, pearl couscous & feta','Roast pumpkin, pearl couscous, baby spinach, feta, pepitas, lemon.','Make it the day before. It\'s better after a night in the fridge.',['Make ahead'],'#e0862b',['yes','Pearl couscous is wheat. Swap in quinoa or brown rice to make it gluten free.']],
 ['Charred corn with lime & chilli','Corn grilled on the barbie, cherry tomatoes, coriander, feta, lime, chilli.','Cut the kernels off in slabs so you get crunchy bits.',['Uses the BBQ'],'#e0b400'],
-['Asian slaw','Red and green cabbage, carrot, mint, coriander, spring onion, crushed peanuts, lime and sesame dressing.','Dress it just before serving so it stays crunchy.',['Summer','No cooking'],'#7bbf3a'],
-['Vietnamese noodle salad','Rice vermicelli, cucumber, carrot, herbs, crushed peanuts, nuoc cham dressing.','A nod to Springvale. Great with lamb off the barbie.',['Summer'],'#3fa36b'],
+['Asian slaw','Red and green cabbage, carrot, mint, coriander, spring onion, crushed peanuts, lime and sesame dressing.','Dress it just before serving so it stays crunchy.',['Summer','No cooking'],'#7bbf3a',['check','Sesame dressings usually use soy sauce. Use tamari instead.']],
+['Vietnamese noodle salad','Rice vermicelli, cucumber, carrot, herbs, crushed peanuts, nuoc cham dressing.','A nod to Springvale. Great with lamb off the barbie.',['Summer'],'#3fa36b',['check','Rice noodles are fine. Check the fish sauce label, as a few brands add wheat.']],
 ['Beetroot, orange & goat\'s cheese','Roast beetroot, orange segments, goat\'s cheese, walnuts, rocket.','Roast the beetroot the day before. Wear gloves.',['Make ahead'],'#8e2a5a'],
-['Jewelled Christmas grain salad','Quinoa or freekeh, pomegranate, mint, parsley, pistachios, lemon.','Looks like Christmas on a plate.',['Christmas','Make ahead'],'#b0243a'],
-['Classic potato salad','Waxy potatoes, egg, bacon, mayo, a little mustard, chives.','A BBQ must. Dress the potatoes while still warm.',['Classic','Make ahead'],'#d9b25a'],
-['Retro Aussie rice salad','Rice, corn, capsicum, spring onion, sultanas, curry vinaigrette.','Every 1980s Aussie BBQ had one. Sara needs to try it once.',['Classic','Make ahead'],'#c9a227'],
+['Jewelled Christmas grain salad','Quinoa or freekeh, pomegranate, mint, parsley, pistachios, lemon.','Looks like Christmas on a plate.',['Christmas','Make ahead'],'#b0243a',['check','Freekeh is wheat. Use quinoa and it\'s gluten free.']],
+['Classic potato salad','Waxy potatoes, egg, bacon, mayo, a little mustard, chives.','A BBQ must. Dress the potatoes while still warm.',['Classic','Make ahead'],'#d9b25a',['check','Usually fine, but check the mayo, mustard and bacon labels.']],
+['Retro Aussie rice salad','Rice, corn, capsicum, spring onion, sultanas, curry vinaigrette.','Every 1980s Aussie BBQ had one. Sara needs to try it once.',['Classic','Make ahead'],'#c9a227',['check','Some curry powders have wheat flour in them. Check the label.']],
 ['Greek salad','Tomato, cucumber, capsicum, red onion, kalamata olives, a slab of feta, oregano.','The safe pair for any barbie.',['Classic','No cooking'],'#1e88e5'],
 ['Caprese','Heirloom tomatoes, buffalo mozzarella, basil, good olive oil, flaky salt.','Only as good as the tomatoes, so buy the best you can find.',['Classic','No cooking'],'#2f9e6e']];
 const MEALS=['','Sun 20 BBQ','Mon 21 dinner','Tue 22 BBQ','Christmas Eve BBQ','Christmas lunch','Farewell BBQ (Sat 26)'];
@@ -546,10 +548,10 @@ const WHO=['',...Object.values(P)];
 let SP={};try{SP=JSON.parse(localStorage.getItem('sara-xmas-salads')||'{}')}catch(e){}
 let sf='All';
 const sgrid=document.getElementById('sgrid'),sfil=document.getElementById('sfil'),smenu=document.getElementById('smenu');
-const tags=['All',...new Set(SAL.flatMap(x=>x[3]))];
+const tags=['All',...new Set(SAL.flatMap(x=>x[3])),'Gluten free'];
 function salRender(){
 sfil.innerHTML=tags.map(t=>`<button aria-pressed="${t===sf}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-sgrid.innerHTML=SAL.map((x,i)=>[x,i]).filter(([x])=>sf==='All'||x[3].includes(sf)).map(([x,i])=>{const p=SP[i]||{};return `<div class="sal${p.m?' picked':''}" style="--sc:${x[4]}"><div class="stags">${x[3].map(t=>`<span class="${t.startsWith('Ben')?'fav':''}">${esc(t)}</span>`).join('')}</div><h3>${esc(x[0])}</h3><p class="ing">${esc(x[1])}</p><p class="tip">${esc(x[2])}</p><label>For <select data-i="${i}" data-f="m">${MEALS.map(m=>`<option${(p.m||'')===m?' selected':''} value="${esc(m)}">${m?esc(m):'Not picked'}</option>`).join('')}</select></label><label>In charge <select data-i="${i}" data-f="w">${WHO.map(w=>`<option${(p.w||'')===w?' selected':''} value="${esc(w)}">${w?esc(w):'Nobody yet'}</option>`).join('')}</select></label></div>`}).join('');
+sgrid.innerHTML=SAL.map((x,i)=>[x,i]).filter(([x])=>sf==='All'||(sf==='Gluten free'?!x[5]||x[5][0]==='check':x[3].includes(sf))).map(([x,i])=>{const p=SP[i]||{};return `<div class="sal${p.m?' picked':''}" style="--sc:${x[4]}"><div class="stags">${x[3].map(t=>`<span class="${t.startsWith('Ben')?'fav':''}">${esc(t)}</span>`).join('')}${x[5]?`<span class="gl ${x[5][0]}">${x[5][0]==='yes'?'Contains gluten':'Check for gluten'}</span>`:'<span class="gl no">Gluten free</span>'}</div><h3>${esc(x[0])}</h3><p class="ing">${esc(x[1])}</p><p class="tip">${esc(x[2])}</p>${x[5]?`<p class="gnote">${esc(x[5][1])}</p>`:''}<label>For <select data-i="${i}" data-f="m">${MEALS.map(m=>`<option${(p.m||'')===m?' selected':''} value="${esc(m)}">${m?esc(m):'Not picked'}</option>`).join('')}</select></label><label>In charge <select data-i="${i}" data-f="w">${WHO.map(w=>`<option${(p.w||'')===w?' selected':''} value="${esc(w)}">${w?esc(w):'Nobody yet'}</option>`).join('')}</select></label></div>`}).join('');
 const by={};SAL.forEach((x,i)=>{const p=SP[i];if(p&&p.m)(by[p.m]=by[p.m]||[]).push(`${x[0]}${p.w?' ('+p.w+')':''}`)});
 const ks=MEALS.filter(m=>by[m]);
 smenu.innerHTML=ks.length?'<b>On the menu so far</b>'+ks.map(m=>`<div style="margin-top:8px"><b>${esc(m)}</b><ul>${by[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''):'<b>On the menu so far</b><div class="empty">Nothing picked yet. Choose a meal on any salad below.</div>';
