@@ -213,6 +213,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:fo
 
 .dhead h2{font-size:clamp(34px,5vw,54px);font-weight:900}
 .dsub{font:600 17px/1.3 Archivo,sans-serif;color:var(--mute);margin-top:8px}
+.wx{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:12px;padding:8px 14px;border-radius:12px;background:var(--sand);font-size:15px}.wx b{font:800 20px/1 Archivo,sans-serif}.wx .hot{color:#b3261e;font-weight:700}.wx small{color:var(--mute);font-size:13px;flex-basis:100%}
 .dhead p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
@@ -343,16 +344,16 @@ pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
 {t:'2:00 pm',n:'Kids make chocolate crackles with Nanny',b:'Into the fridge to set by dinner. They\'ll keep there until Christmas, if they survive that long.',w:['kids','nanny']},
 {t:'6:00 pm',n:'Easy dinner with Aimee',b:'BBQ or leftovers.',w:CORE}],
 pb:'Scorcher? The animals hide from the heat after midday, so get to Moonlit early and be home by lunch.'},
-{id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays, yum cha & Christmas lights',s:'An early trail run through roo country, the Cape Schanck cliffs, trolley yum cha, then everyone piles in the car for a Christmas lights drive after dark.',stops:[
-{t:'6:30 am',n:'Leave home: pick a Two Bays plan',b:'Allow about 45 minutes down the Peninsula, with holiday traffic already building in Christmas week. Option A, point to point from Greens Bush to Cape Schanck: needs a drop-off, from Nanny and Poppy if they\'re up for it, or Sally drives instead of running. Option B, out and back from the Greens Bush car park to the dam: no car shuffle, and Ben saw heaps of roos there last time.',w:['ben','sally','sara']},
-{t:'7:15 am',n:'Run Two Bays through Greens Bush',b:'Mostly rolling grassy trail. Ben\'s 7:15 starts have always turned up heaps of roos. Carry water, because it warms up fast.',w:['ben','sally','sara'],g:['roo']},
-{t:'9:15 am',n:'Cape Schanck lighthouse + Pulpit Rock boardwalk',b:'Option A finishes here. On option B it\'s a short drive from Greens Bush. Kids come with whoever isn\'t running.',w:DAY},
-{t:'10:45 am',n:'Home for a shower and a rest',b:'Feet up.',w:DAY},
+{id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays, yum cha & Christmas lights',s:'A sunrise trail run through roo country, back in time for Ben\'s doctor\'s appointment, then trolley yum cha and a Christmas lights drive after dark.',stops:[
+{t:'5:15 am',n:'Leave home for Greens Bush',b:'Out and back from the Greens Bush car park (Baldrys Crossing) to the dam, so no car shuffle. Point to point to Cape Schanck doesn\'t fit around the 9:30 appointment. Kids stay home with whoever isn\'t running.',w:['ben','sally','sara']},
+{t:'6:00 am',n:'Run Two Bays through Greens Bush',b:'Starting around sunrise, which is prime roo time. Turn at the dam and be back at the car by about 7:45. Carry water.',w:['ben','sally','sara'],g:['roo']},
+{t:'8:30 am',n:'Home for a shower',b:'About 45 minutes back up the Peninsula.',w:['ben','sally','sara']},
+{t:'9:30 am',n:'Ben: doctor\'s appointment',b:'Everyone else gets a slow morning.',w:['ben']},
 {t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale (booked)',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Great after a long run.',w:DAY},
 {t:'Afternoon',n:'Nothing planned',b:'Nap, pool or a lazy swim. Big days coming.',w:DAY},
 {t:'5:30 pm',n:'Backyard BBQ',b:'Aimee home from work. Kids into pyjamas after dinner.',w:ALL},
 {t:'9:00 pm',n:'Christmas lights drive',b:'Everyone in the car once it\'s properly dark. Plan the route on the Christmas Light Search map (christmaslightsearch.com.au), which lists this year\'s displays. For a big one, Yalta Court in Clayton South made Time Out\'s 2026 list and is about 30 minutes away. Kids can fall asleep on the way home.',w:ALL}],
-pb:'Over 32°C or a fire ban? Cut the run to Bushrangers Bay and back from the lighthouse.'},
+pb:'Over 32°C or a fire ban? Shorten the run and turn back early. The appointment is the fixed point.'},
 {id:'wed-23',sl:['Arvo',"Afternoon. As in, 'carols this arvo'."],d:'Wed 23',t:'City day & carols',s:'A slow start, laneways and Christmas windows, Thai for lunch, a drink floating on the Yarra, then carols at the Music Bowl.',stops:[
 {t:'5:15 am',n:'Run club, Olivers Hill (optional)',b:'Until 6:30. Easy to skip the day after Two Bays.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'10:00 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAY},
@@ -502,10 +503,15 @@ const days=document.getElementById('days');
 days.innerHTML=D.map((x,i)=>`<button role="tab" id="t-${x.id}" aria-selected="${i===cur}"><b>${x.d} Dec</b><small>${esc(x.t)}</small></button>`).join('');
 days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...days.children].indexOf(b))});
 
+
+const WC=c=>c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<50?'Foggy':c<60?'Drizzle':c<70?'Rain':c<80?'Snow (really?)':c<90?'Showers':'Thunderstorms';
+let WX=null;
+function wxHTML(x){const dt='2026-12-'+x.id.slice(4);if(WX===null)return '<span>Loading the forecast…</span>';if(!WX)return '<span>Forecast not available here. Check <a href="https://www.bom.gov.au/vic/forecasts/frankston.shtml" target="_blank" rel="noopener">BOM for Frankston</a>.</span>';const w=WX[dt];if(!w)return '<span>Forecast appears closer to the day.</span>';return `<span>${WC(w.c)}</span><b>${Math.round(w.hi)}°</b><span>low ${Math.round(w.lo)}°</span><span>${w.p}% chance of rain</span><span>UV ${Math.round(w.uv)}</span>${w.hi>=32?'<span class="hot">Hot day: check Plan B</span>':''}<small>Frankston forecast from Open-Meteo, updated live. Less reliable more than 5 days out.</small>`}
+try{fetch('https://api.open-meteo.com/v1/forecast?latitude=-38.14&longitude=145.13&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,uv_index_max&timezone=Australia%2FSydney&forecast_days=16').then(r=>r.json()).then(j=>{const d=j.daily,o={};d.time.forEach((t,i)=>o[t]={hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],p:d.precipitation_probability_max[i]??0,c:d.weather_code[i],uv:d.uv_index_max[i]??0});WX=o;render()}).catch(()=>{WX=false;render()})}catch(e){WX=false}
 const day=document.getElementById('day');
 function render(){
 const x=D[cur];
-day.innerHTML=`<div class="dhead"><div><h2>${esc(x.t)}</h2><div class="dsub">${{Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'}[x.d.slice(0,3)]} ${x.d.slice(4)} December</div><p>${esc(x.s)}</p><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>${SC[x.id]||''}</div>
+day.innerHTML=`<div class="dhead"><div><h2>${esc(x.t)}</h2><div class="dsub">${{Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'}[x.d.slice(0,3)]} ${x.d.slice(4)} December</div><div class="wx">${wxHTML(x)}</div><p>${esc(x.s)}</p><div class="nav2"><button id="pv" aria-label="Previous day">‹</button><button id="nx" aria-label="Next day">›</button></div></div>${SC[x.id]||''}</div>
 <label class="pick">Show me <select id="who">${['',...Object.keys(P)].map(k=>`<option value="${k}"${(filt||'')===k?' selected':''}>${k?P[k]:'Everyone'}</option>`).join('')}</select></label>${filt&&!x.stops.some(s=>s.w.includes(filt))?`<p class="none">Nothing planned for ${P[filt]} today.</p>`:''}
 <ol class="stops">${x.stops.filter(s=>!filt||s.w.includes(filt)).map(s=>`<li class="stop"><time>${s.t}</time><div><h3>${esc(s.n)}</h3><p>${esc(s.b)}</p>${(s.g||[]).length?`<div class="tags">${s.g.map(g=>`<span class="tag ${g}">${TAG[g]}</span>`).join('')}</div>`:''}<div class="ppl">${(ALL.every(k=>s.w.includes(k))?['Everyone',...s.w.filter(k=>!ALL.includes(k)).map(k=>P[k])]:s.w.map(k=>P[k])).map(n=>`<i>${n}</i>`).join('')}</div></div></li>`).join('')}</ol>
 <section class="talk"><h3>Talk like a local</h3><div class="words">${(SL[x.id]||[]).map(([w,m])=>`<button class="word" aria-expanded="false"><b>${esc(w)}</b><small class="h">Tap to translate</small><small class="m">${esc(m)}</small></button>`).join('')}</div></section>
@@ -528,7 +534,7 @@ const C=[
 ['moonlit','Moonlit Sanctuary','Mon 21, about 10:45am. Check if the 11:30 koala encounter needs booking.'],
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
 ['meat','Christmas prawns + meat order','Pre-order cooked prawns and meat for Ben\'s 7:30am Christmas Eve pickup.'],
-['shuttle','Two Bays plan','Tue 22. Ask Nanny + Poppy about a 6:30am drop-off. If not, run out and back to the dam, or Sally drives.'],
+['shuttle','Two Bays kid cover','Tue 22, 5:15–8:30am. Someone needs to be home with the kids while the runners are out.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
 ['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
 const ck=document.getElementById('checks');let saved={};
@@ -541,7 +547,7 @@ prog();
 
 document.getElementById('roos').innerHTML=[
 ['Mon 21 · Moonlit Sanctuary','Free-roaming and hand-fed. Guaranteed.',100],
-['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. Plenty around on Ben\'s 7:15 starts.',70]
+['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. A sunrise start is prime roo time.',70]
 ].map(([a,b,p])=>`<div class="rw"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
 
 document.getElementById('tips').innerHTML=[
