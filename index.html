@@ -389,10 +389,12 @@ pb:'Scorcher? Skip the swim at the beach, set up the sprinkler and do an ice-blo
 {t:'10:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Buy a container of roo food at the gate and hand-feed the free-roaming kangaroos and wallabies. Koalas, wombats, dingoes, quokkas and Tasmanian devils too. Check Boxing Day hours and whether the koala encounter needs booking.',w:ALL,g:['roo','book']},
 {t:'1:00 pm',n:'Lunch at home, then a lazy arvo',b:'Naps and leftovers.',w:ALL},
 {t:'4:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
-{t:'6:00 pm',n:'Farewell BBQ + outdoor movie',b:'Last night together.',w:ALL}],
+{t:'6:00 pm',n:'Farewell BBQ + outdoor movie',b:'Last night together. Pack tonight, because we leave for the airport at 4:45am.',w:ALL}],
 pb:'Scorcher? The animals hide from the heat after midday, so get to Moonlit at opening. Everyone too seedy? Drop it and have a beach day.'},
-{id:'sun-27',sl:['Hooroo','Goodbye, see you later. Come back soon, Sara.'],d:'Sun 27',t:'Farewell',s:'Sara heads home. Flight time to come.',stops:[
-{t:'TBC',n:'Airport run',b:'Ben, Sally and the kids drop Sara off. Allow about 75 minutes to the airport from Frankston on a Sunday, plus international check-in time.',w:['ben','sally','kids','sara']}],
+{id:'sun-27',sl:['Hooroo','Goodbye, see you later. Come back soon, Sara.'],d:'Sun 27',t:'Farewell',s:'Sara heads home on a 9am flight, so it\'s a pre-dawn start.',stops:[
+{t:'4:45 am',n:'Leave for the airport',b:'About 70 minutes to Tullamarine with empty roads at that hour. Kids can go in their pyjamas and sleep in the car.',w:['ben','sally','kids','sara']},
+{t:'6:00 am',n:'Drop Sara at the international terminal',b:'Three hours before a 9am international flight, the usual advice.',w:['ben','sally','kids','sara']},
+{t:'9:00 am',n:'Sara\'s flight home',b:'Hooroo, Sara. Come back soon.',w:['sara']}],
 pb:''}];
 
 const R='M2 112 C20 104 34 96 42 84 C38 70 40 54 48 44 C52 36 55 30 58 25 C60 19 66 16 71 18 C77 20 82 24 86 29 C84 33 78 34 72 33 C70 38 68 44 67 48 C70 52 76 56 78 60 L75 62 C72 60 69 60 68 62 C68 70 70 78 72 86 C74 94 70 104 68 110 L94 114 Q96 118 92 119 L50 119 C46 118 44 116 42 114 C30 116 14 117 2 116 Z';
@@ -538,7 +540,7 @@ const C=[
 ['meat','Christmas sashimi','Pre-order if the fishmonger takes orders, for Ben\'s 7am Christmas Eve pickup.'],
 ['shuttle','Two Bays kid cover','Tue 22, 5:15–8:30am. Someone needs to be home with the kids while the runners are out.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
-['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
+['flight','Sara\'s flight home','Sun 27, 9am. Leave home 4:45am. Check in online the day before.']];
 const ck=document.getElementById('checks');let saved={};
 try{saved=JSON.parse(localStorage.getItem('sara-xmas-checks')||'{}')}catch(e){}
 ck.innerHTML=C.map(([k,n,d])=>`<li><label><input type="checkbox" id="c-${k}" data-k="${k}"${saved[k]?' checked':''}><span><b>${n}</b><small>${d}</small></span></label></li>`).join('');
