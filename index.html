@@ -297,7 +297,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 </style>
 <section class="salads wrap" id="salads">
 <h2>Salad library</h2>
-<p class="sub">Australian summer salads plus a few classics. Each one is based on a well-reviewed published recipe, linked on its card, with quantities scaled up for a crowd where needed. Each card flags gluten, because Sara is gluten free.</p>
+<p class="sub">Australian summer salads plus a few classics. Each one is based on a well-reviewed published recipe, linked on its card, with quantities scaled up for a crowd where needed.</p>
 <div class="sgrid" id="sgrid"></div>
 </section>
 <svg class="bunt" id="bunt" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -327,28 +327,28 @@ const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids',nanny:'Na
 const PC={sara:'#ff4f3a',ben:'#0a5c8a',sally:'#2f9e6e',aimee:'#8e5bb5',kids:'#e0a800',nanny:'#e67e22',poppy:'#6d4c41',yoshidas:'#1e88e5'};
 const CORE=['sara','ben','sally','aimee','kids'],NP=['nanny','poppy'],ALL=[...CORE,...NP],DAY=['sara','ben','sally','kids',...NP];
 const D=[
-{id:'sun-20',d:'Sun 20',t:'Crackles & a quiet Sunday',s:'Sara\'s flight is now tomorrow, so today is a quiet family day. The kids make chocolate crackles with Nanny, ready for Sara\'s snack test.',stops:[
-{t:'Morning',n:'Nothing planned',b:'A slow Sunday. If the Napier was booked for today, cancel it.',w:ALL},
-{t:'2:00 pm',n:'Kids make chocolate crackles with Nanny',b:'Use gluten-free rice puffs, because regular Rice Bubbles contain barley malt and Sara is gluten free. Into the fridge to set, ready for tomorrow night.',w:['kids','nanny']},
+{id:'sun-20',d:'Sun 20',t:'Crackles & a quiet Sunday',s:'A quiet family day. The kids make chocolate crackles with Nanny, ready for Sara\'s snack test.',stops:[
+{t:'Morning',n:'Nothing planned',b:'A slow Sunday.',w:ALL},
+{t:'2:00 pm',n:'Kids make chocolate crackles with Nanny',b:'Use gluten-free rice puffs (regular Rice Bubbles have barley malt). Into the fridge to set, ready for tomorrow night.',w:['kids','nanny']},
 {t:'Evening',n:'Early night',b:'Run club at 5:15, Santa at 10, then the airport.',w:ALL}],
-pb:'Check NZ121 on the Air NZ app tonight, in case anything changes again.'},
-{id:'mon-21',d:'Mon 21',t:'Santa & touchdown',s:'Run club and Santa photos, then straight to the airport for Sara. A gluten-free pub parma on the way home, then an easy first afternoon: a swim, a lookout, a barbie and a crash course in Aussie snacks.',stops:[
+pb:''},
+{id:'mon-21',d:'Mon 21',t:'Santa & touchdown',s:'Run club and Santa photos, then straight to the airport for Sara. A pub parma on the way home, an evening at the beach with dinner on the sand, then a movie under the stars.',stops:[
 {t:'5:15 am',n:'Run club, Olivers Hill',b:'Until 6:30.',w:['ben','aimee','nanny'],g:['run']},
 {t:'10:00 am',n:'Santa photos, Karingal Hub',b:'Get there 15 minutes early, and be back in the car by 10:30.',w:['ben','sally','kids','nanny','poppy']},
 {t:'10:30 am',n:'Straight to the airport',b:'About 70 minutes from Karingal. Nanny and Poppy head home.',w:['ben','sally','kids']},
 {t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ flight NZ121, landing 10:55am at the international terminal. With customs she\'ll probably be out around 11:45 to midday, about when you pull up. If Santa runs late, she waits a few minutes at arrivals.',w:['ben','sally','kids','sara']},
-{t:'12:30 pm',n:'Lunch at the Edinburgh Castle, Brunswick',b:'Brunswick\'s oldest pub (1854), about 15 minutes from the airport just off the Tullamarine Freeway. The kitchen opens at noon on Mondays and has a dedicated gluten-free fryer, so Sara can have a proper GF parma. Big beer garden. Say gluten free when ordering.',w:['ben','sally','kids','sara'],g:['book']},
+{t:'12:30 pm',n:'Lunch at the Edinburgh Castle, Brunswick',b:'Brunswick\'s oldest pub (1854), about 15 minutes from the airport just off the Tullamarine Freeway. The kitchen opens at noon and has a dedicated gluten-free fryer, so the parma is a proper one. Big beer garden.',w:['ben','sally','kids','sara'],g:['book']},
 {t:'3:00 pm',n:'Home to unpack',b:'About an hour from Brunswick. Nothing scheduled, just settle in.',w:DAY},
-{t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm, and the best place to be on a 33°C (91°F) day.',w:ALL,g:['beach']},
-{t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
-{t:'7:45 pm',n:'Lamb and snags on the barbie + outdoor movie',b:'Gluten-free snags, and a big bowl of cooked prawns. Plus the Aussie snack test, gluten-free edition: Vegemite on GF toast (there\'s a gluten-free Vegemite) and yesterday\'s chocolate crackles. Tim Tams, sausage rolls and lamingtons are all wheat, so check labels for GF versions.',w:ALL}],
-pb:'Santa running late? One of you goes to the airport alone. Too windy at night? Skip the lookout and start the movie early inside.'},
+{t:'5:00 pm',n:'Beach for the evening',b:'First dip in the bay, the best place to be on a 33°C (91°F) day. Long, shallow and calm. Stay through sunset.',w:ALL,g:['beach']},
+{t:'7:00 pm',n:'Dinner on the sand',b:'Pack the esky: ham, cold prawns, a salad or two and cold drinks. Aimee comes straight down after work.',w:ALL},
+{t:'After dark',n:'Home for a movie on the projector',b:'Plus the Aussie snack test: Vegemite on toast, yesterday\'s chocolate crackles, Tim Tams and a lamington.',w:ALL}],
+pb:'Santa running late? One of you goes to the airport alone. Too windy at the beach? Eat dinner in the backyard instead.'},
 {id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays, yum cha & Christmas lights',s:'Sara\'s first full day. A sunrise trail run through roo country, back in time for Ben\'s doctor\'s appointment, then trolley yum cha and a Christmas lights drive after dark.',stops:[
 {t:'5:15 am',n:'Leave home for Greens Bush',b:'Out and back from the Greens Bush car park (Baldrys Crossing) to the dam, so no car shuffle. Point to point to Cape Schanck doesn\'t fit around the 9:30 appointment. Kids stay home with whoever isn\'t running. Optional for Sara: she\'ll probably be awake at 5 with jet lag anyway, but she can sleep in.',w:['ben','sally','sara']},
 {t:'6:00 am',n:'Run Two Bays through Greens Bush',b:'Starting around sunrise, which is prime roo time. Turn at the dam and be back at the car by about 7:45. Carry water.',w:['ben','sally','sara'],g:['roo']},
 {t:'8:30 am',n:'Home for a shower',b:'About 45 minutes back up the Peninsula.',w:['ben','sally','sara']},
 {t:'9:30 am',n:'Ben: doctor\'s appointment',b:'Everyone else gets a slow morning.',w:['ben']},
-{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale (booked)',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Most dumpling wrappers are wheat and soy sauce has wheat in it, so tell staff Sara is gluten free and ask what\'s safe.',w:DAY},
+{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale (booked)',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables.',w:DAY},
 {t:'Afternoon',n:'Nothing planned',b:'Nap, pool or a lazy swim. Big days coming.',w:DAY},
 {t:'5:30 pm',n:'Backyard BBQ',b:'Aimee home from work. Kids into pyjamas after dinner.',w:ALL},
 {t:'9:00 pm',n:'Christmas lights drive',b:'Everyone in the car once it\'s properly dark. Plan the route on the Christmas Light Search map (christmaslightsearch.com.au), which lists this year\'s displays. For a big one, Yalta Court in Clayton South made Time Out\'s 2026 list and is about 30 minutes away. Kids can fall asleep on the way home.',w:ALL}],
@@ -358,7 +358,7 @@ pb:'Over 32°C (90°F) or a fire ban? Shorten the run and turn back early. The a
 {t:'10:00 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAY},
 {t:'11:00 am',n:'Degraves St + Hosier Lane',b:'Coffee in the laneways and street art.',w:DAY},
 {t:'11:45 am',n:'Myer Christmas windows, Bourke St',b:'A Melbourne tradition, and the kids\' favourite.',w:DAY},
-{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Our pick: proper Thai, the kind that\'s hard to find in the US. Mention gluten free when booking, as soy and oyster sauce usually contain wheat.',w:DAY,g:['book']},
+{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Our pick: proper Thai, the kind that\'s hard to find in the US.',w:DAY,g:['book']},
 {t:'2:30 pm',n:'Drinks at Arbory Afloat (booked)',b:'The floating bar on the Yarra at Flinders Walk, next to Flinders Street Station. Lemonades for the kids. Leave by 3:30.',w:DAY},
 {t:'3:30 pm',n:'Walk over Princes Bridge to the Music Bowl',b:'About 15 minutes, in plenty of time for 4pm.',w:DAY},
 {t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Hats, sunscreen, water.',w:DAY},
@@ -368,11 +368,11 @@ pb:'Rain or wind on the river? Arbory Bar & Eatery on the bank is the same crew,
 {t:'Morning',n:'Kids to Elf the Musical with Nanny and Poppy',b:'A big day in the city.',w:['kids','nanny','poppy']},
 {t:'9:00 am',n:'Sally + Sara: strawberry picking for the pav',b:'Rocky Creek Strawberry Farm in Main Ridge (the old Sunny Ridge). Go early, because there\'s little shade in the fields. Hats and water.',w:['sally','sara']},
 {t:'Rest of day',n:'Sally + Sara: free time',b:'Their pick. Red Hill wineries are right there, or a long lunch, or the beach.',w:['sally','sara']},
-{t:'7:30 am',n:'Ben: prawns + butcher run',b:'Collect the cooked prawns, the Christmas meat order and gluten-free snags. Go early, because Christmas Eve queues are brutal.',w:['ben']},
-{t:'9:30 am',n:'Ben: supermarket run',b:'Ham, bread rolls plus GF ones for Sara, salad gear, a pav base and cream (Sally and Sara are picking the strawberries). Check the pav base is gluten free.',w:['ben']},
+{t:'7:30 am',n:'Ben: prawns + butcher run',b:'Collect the cooked prawns, the Christmas meat order and lamb for tonight\'s barbie. Go early, because Christmas Eve queues are brutal.',w:['ben']},
+{t:'9:30 am',n:'Ben: supermarket run',b:'Ham, bread rolls, salad gear, a pav base and cream (Sally and Sara are picking the strawberries).',w:['ben']},
 {t:'11:00 am',n:'Ben: drinks + ice',b:'Drinks for two days and bags of ice for the esky.',w:['ben']},
 {t:'Afternoon',n:'Ben: Christmas prep',b:'Prep the salads, wrap presents, clean the BBQ.',w:['ben']},
-{t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
+{t:'5:30 pm',n:'Everyone home, lamb on the barbie',b:'Aimee home from her last day of work.',w:ALL},
 {t:'7:00 pm',n:'Fire brigade Santa run',b:'Out the front to wave Santa past on the fire truck.',w:ALL}],
 pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'},
 {id:'fri-25',sl:['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],d:'Fri 25',t:'Christmas Day',s:'An Aussie summer Christmas at home: presents, a Christmas run, a swim, lunch with the Yoshidas and a lazy arvo.',stops:[
@@ -380,12 +380,12 @@ pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'}
 {t:'7:00 am',n:'Christmas morning run club, Olivers Hill',b:'Time TBC. Santa hats encouraged.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'7:45 am',n:'Christmas morning swim',b:'Runners can come straight down from Olivers Hill and jump in. Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
 {t:'12:30 pm',n:'Sara + Sally decorate the pav',b:'Whip the cream, pile it on the bought base, and top it with the strawberries they picked. Do it last so it doesn\'t go soggy.',w:['sara','sally']},
-{t:'1:00 pm',n:'Christmas lunch with the Yoshidas',b:'Family friends join us. Ham, cold prawns, salads (pick them in the salad library below, and watch the gluten flags), pavlova.',w:[...ALL,'yoshidas']},
+{t:'1:00 pm',n:'Christmas lunch with the Yoshidas',b:'Family friends join us. Ham, cold prawns, salads (pick them in the salad library below), pavlova.',w:[...ALL,'yoshidas']},
 {t:'Afternoon',n:'Lazy arvo in the backyard',b:'Sprinkler for the kids, naps for the adults, leftovers on rotation.',w:[...ALL,'yoshidas']},
 {t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
 pb:'Scorcher? Skip the swim at the beach, set up the sprinkler and do an ice-block run.'},
 {id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Kangaroos & recovery',s:'Sleep in, then hand-feed kangaroos at Moonlit Sanctuary, 15 minutes away. Home by lunch for a lazy arvo, a swim and a farewell barbie.',stops:[
-{t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties (GF bread for Sara) and cold pav. Boxing Day Test on the telly.',w:ALL},
+{t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties and cold pav. Boxing Day Test on the telly.',w:ALL},
 {t:'10:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Buy a container of roo food at the gate and hand-feed the free-roaming kangaroos and wallabies. Koalas, wombats, dingoes, quokkas and Tasmanian devils too. Check Boxing Day hours and whether the koala encounter needs booking.',w:ALL,g:['roo','book']},
 {t:'1:00 pm',n:'Lunch at home, then a lazy arvo',b:'Naps and leftovers.',w:ALL},
 {t:'4:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
@@ -532,13 +532,13 @@ const sgrid=document.getElementById('sgrid');
 sgrid.innerHTML=SAL.map(x=>{const gl=x.g?(x.g[0]==='yes'?'Contains gluten':'Check for gluten'):'Gluten free';return `<article class="sal"><h3>${esc(x.n)}</h3><p class="desc">${esc(x.d)}</p><p class="meta">Serves ${esc(x.s)} · <span class="g-${x.g?x.g[0]:'no'}">${gl}</span></p>${x.g?`<p class="gnote">${esc(x.g[1])}</p>`:''}<details><summary>Show recipe</summary><h4>Ingredients</h4><ul>${x.i.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h4>Method</h4><ol>${x.m.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.note?`<p class="rnote">${esc(x.note)}</p>`:''}</details><p class="src">Based on <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.src)}</a> · ${esc(x.r)}</p></article>`}).join('');
 
 const C=[
-['edcastle','Edinburgh Castle table','Mon 21, about 12:30pm. (03) 9386 7580. Mention gluten free.'],
+['edcastle','Edinburgh Castle table','Mon 21, about 12:30pm. (03) 9386 7580.'],
 ['moonlit','Moonlit Sanctuary','Sat 26, about 10:30am. Check Boxing Day hours and whether the koala encounter needs booking.'],
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
 ['meat','Christmas prawns + meat order','Pre-order cooked prawns and meat for Ben\'s 7:30am Christmas Eve pickup.'],
 ['shuttle','Two Bays kid cover','Tue 22, 5:15–8:30am. Someone needs to be home with the kids while the runners are out.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
-['flight','Sara\'s flight home','Sun 27. Get the time, and check the visa issue hasn\'t changed the return booking.']];
+['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
 const ck=document.getElementById('checks');let saved={};
 try{saved=JSON.parse(localStorage.getItem('sara-xmas-checks')||'{}')}catch(e){}
 ck.innerHTML=C.map(([k,n,d])=>`<li><label><input type="checkbox" id="c-${k}" data-k="${k}"${saved[k]?' checked':''}><span><b>${n}</b><small>${d}</small></span></label></li>`).join('');
