@@ -297,7 +297,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 </style>
 <section class="salads wrap" id="salads">
 <h2>Salad library</h2>
-<p class="sub">Australian summer salads plus a few classics. Each one is based on a well-reviewed published recipe, linked on its card, with quantities scaled up for a crowd where needed.</p>
+<p class="sub">Australian summer salads plus a few classics. Each one is based on a well-reviewed published recipe, linked on its card, with quantities scaled up for a crowd where needed. Each card flags gluten, because Sara is gluten free.</p>
 <div class="sgrid" id="sgrid"></div>
 </section>
 <svg class="bunt" id="bunt" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -312,7 +312,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 </div>
 <div>
 <h2>Kangaroo watch</h2>
-<p class="sub">Two goes at it: hand-fed at Moonlit, then wild on the trail.</p>
+<p class="sub">Two goes at it: wild on the trail, then hand-fed at Moonlit.</p>
 <div class="roos" id="roos"></div>
 </div>
 </div>
@@ -327,39 +327,38 @@ const P={sara:'Sara',ben:'Ben',sally:'Sally',aimee:'Aimee',kids:'Kids',nanny:'Na
 const PC={sara:'#ff4f3a',ben:'#0a5c8a',sally:'#2f9e6e',aimee:'#8e5bb5',kids:'#e0a800',nanny:'#e67e22',poppy:'#6d4c41',yoshidas:'#1e88e5'};
 const CORE=['sara','ben','sally','aimee','kids'],NP=['nanny','poppy'],ALL=[...CORE,...NP],DAY=['sara','ben','sally','kids',...NP];
 const D=[
-{id:'sun-20',sl:['Barbie',"A barbecue."],d:'Sun 20',t:'Touchdown & first BBQ',s:'Sara lands. A pub parma on the way home, then an easy first day: a swim, a lookout, a barbie and a crash course in Aussie snacks.',stops:[
-{t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ flight NZ121, landing 10:55am at the international terminal. Allow time for customs, so think out by around midday.',w:['ben','sally','kids','sara']},
-{t:'1:00 pm',n:'Lunch at the Napier Hotel, Fitzroy',b:'An 1866 corner pub, on the way home from the airport. Parmas all round, and Sara has to try the roo parma, their signature.',w:['ben','sally','kids','sara']},
-{t:'3:00 pm',n:'Home to unpack',b:'About an hour from Fitzroy. Nothing scheduled, just settle in.',w:ALL},
-{t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm.',w:ALL,g:['beach']},
+{id:'sun-20',d:'Sun 20',t:'Crackles & a quiet Sunday',s:'Sara\'s flight is now tomorrow, so today is a quiet family day. The kids make chocolate crackles with Nanny, ready for Sara\'s snack test.',stops:[
+{t:'Morning',n:'Nothing planned',b:'A slow Sunday. If the Napier was booked for today, cancel it.',w:ALL},
+{t:'2:00 pm',n:'Kids make chocolate crackles with Nanny',b:'Use gluten-free rice puffs, because regular Rice Bubbles contain barley malt and Sara is gluten free. Into the fridge to set, ready for tomorrow night.',w:['kids','nanny']},
+{t:'Evening',n:'Early night',b:'Run club at 5:15, Santa at 10, then the airport.',w:ALL}],
+pb:'Check NZ121 on the Air NZ app tonight, in case anything changes again.'},
+{id:'mon-21',d:'Mon 21',t:'Santa & touchdown',s:'Run club and Santa photos, then straight to the airport for Sara. A gluten-free pub parma on the way home, then an easy first afternoon: a swim, a lookout, a barbie and a crash course in Aussie snacks.',stops:[
+{t:'5:15 am',n:'Run club, Olivers Hill',b:'Until 6:30.',w:['ben','aimee','nanny'],g:['run']},
+{t:'10:00 am',n:'Santa photos, Karingal Hub',b:'Get there 15 minutes early, and be back in the car by 10:30.',w:['ben','sally','kids','nanny','poppy']},
+{t:'10:30 am',n:'Straight to the airport',b:'About 70 minutes from Karingal. Nanny and Poppy head home.',w:['ben','sally','kids']},
+{t:'10:55 am',n:'Pick up Sara, Melbourne Airport',b:'Air NZ flight NZ121, landing 10:55am at the international terminal. With customs she\'ll probably be out around 11:45 to midday, about when you pull up. If Santa runs late, she waits a few minutes at arrivals.',w:['ben','sally','kids','sara']},
+{t:'12:30 pm',n:'Lunch at the Edinburgh Castle, Brunswick',b:'Brunswick\'s oldest pub (1854), about 15 minutes from the airport just off the Tullamarine Freeway. The kitchen opens at noon on Mondays and has a dedicated gluten-free fryer, so Sara can have a proper GF parma. Big beer garden. Say gluten free when ordering.',w:['ben','sally','kids','sara'],g:['book']},
+{t:'3:00 pm',n:'Home to unpack',b:'About an hour from Brunswick. Nothing scheduled, just settle in.',w:DAY},
+{t:'5:00 pm',n:'Frankston beach swim',b:'First dip in the bay. Long, shallow and calm, and the best place to be on a 33°C (91°F) day.',w:ALL,g:['beach']},
 {t:'7:00 pm',n:'Olivers Hill lookout at golden hour',b:'The whole bay laid out below, two minutes from home.',w:ALL},
-{t:'7:45 pm',n:'Lamb and snags on the barbie + outdoor movie',b:'With a big bowl of cooked prawns. Plus the Aussie snack test: Tim Tam Slam, Vegemite on toast, a sausage roll and a lamington.',w:ALL}],
-pb:'Too windy or wet? Skip the lookout and start the movie early inside.'},
-{id:'mon-21',d:'Mon 21',t:'Santa & kangaroos',s:'Run club, Santa photos at Karingal, then hand-feeding kangaroos at Moonlit Sanctuary 15 minutes away. Hardly any driving on Sara\'s first full day.',stops:[
-{t:'5:15 am',n:'Run club, Olivers Hill',b:'Until 6:30. Sara will probably be wide awake anyway. Keep it easy with Two Bays tomorrow.',w:['ben','sara','aimee','nanny'],g:['run']},
-{t:'10:00 am',n:'Santa photos, Karingal Hub',b:'Get there 15 minutes early.',w:['ben','sally','kids','nanny','poppy']},
-{t:'10:30 am',n:'Grab Sara from home and head to Pearcedale',b:'About 15 minutes.',w:['ben','sally','kids','sara','nanny','poppy']},
-{t:'10:45 am',n:'Moonlit Sanctuary',b:'Buy a container of roo food at the gate and hand-feed the free-roaming kangaroos and wallabies. Koalas, wombats, dingoes, quokkas and Tasmanian devils too. The 11:30 koala encounter is worth it, so check if it needs booking.',w:DAY,g:['roo','book']},
-{t:'1:00 pm',n:'Lunch at home',b:'Then a free arvo.',w:DAY},
-{t:'2:00 pm',n:'Kids make chocolate crackles with Nanny',b:'Into the fridge to set by dinner. They\'ll keep there until Christmas, if they survive that long.',w:['kids','nanny']},
-{t:'6:00 pm',n:'Easy dinner with Aimee',b:'BBQ or leftovers.',w:CORE}],
-pb:'Scorcher? The animals hide from the heat after midday, so get to Moonlit early and be home by lunch.'},
-{id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays, yum cha & Christmas lights',s:'A sunrise trail run through roo country, back in time for Ben\'s doctor\'s appointment, then trolley yum cha and a Christmas lights drive after dark.',stops:[
-{t:'5:15 am',n:'Leave home for Greens Bush',b:'Out and back from the Greens Bush car park (Baldrys Crossing) to the dam, so no car shuffle. Point to point to Cape Schanck doesn\'t fit around the 9:30 appointment. Kids stay home with whoever isn\'t running.',w:['ben','sally','sara']},
+{t:'7:45 pm',n:'Lamb and snags on the barbie + outdoor movie',b:'Gluten-free snags, and a big bowl of cooked prawns. Plus the Aussie snack test, gluten-free edition: Vegemite on GF toast (there\'s a gluten-free Vegemite) and yesterday\'s chocolate crackles. Tim Tams, sausage rolls and lamingtons are all wheat, so check labels for GF versions.',w:ALL}],
+pb:'Santa running late? One of you goes to the airport alone. Too windy at night? Skip the lookout and start the movie early inside.'},
+{id:'tue-22',sl:['Esky','A cooler box. Every beach trip needs one full of cold drinks.'],d:'Tue 22',t:'Two Bays, yum cha & Christmas lights',s:'Sara\'s first full day. A sunrise trail run through roo country, back in time for Ben\'s doctor\'s appointment, then trolley yum cha and a Christmas lights drive after dark.',stops:[
+{t:'5:15 am',n:'Leave home for Greens Bush',b:'Out and back from the Greens Bush car park (Baldrys Crossing) to the dam, so no car shuffle. Point to point to Cape Schanck doesn\'t fit around the 9:30 appointment. Kids stay home with whoever isn\'t running. Optional for Sara: she\'ll probably be awake at 5 with jet lag anyway, but she can sleep in.',w:['ben','sally','sara']},
 {t:'6:00 am',n:'Run Two Bays through Greens Bush',b:'Starting around sunrise, which is prime roo time. Turn at the dam and be back at the car by about 7:45. Carry water.',w:['ben','sally','sara'],g:['roo']},
 {t:'8:30 am',n:'Home for a shower',b:'About 45 minutes back up the Peninsula.',w:['ben','sally','sara']},
 {t:'9:30 am',n:'Ben: doctor\'s appointment',b:'Everyone else gets a slow morning.',w:['ben']},
-{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale (booked)',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Great after a long run.',w:DAY},
+{t:'12:30 pm',n:'Yum cha, Gold Leaf Springvale (booked)',b:'The original Gold Leaf: loud, busy and fun, with trolleys going between tables. Most dumpling wrappers are wheat and soy sauce has wheat in it, so tell staff Sara is gluten free and ask what\'s safe.',w:DAY},
 {t:'Afternoon',n:'Nothing planned',b:'Nap, pool or a lazy swim. Big days coming.',w:DAY},
 {t:'5:30 pm',n:'Backyard BBQ',b:'Aimee home from work. Kids into pyjamas after dinner.',w:ALL},
 {t:'9:00 pm',n:'Christmas lights drive',b:'Everyone in the car once it\'s properly dark. Plan the route on the Christmas Light Search map (christmaslightsearch.com.au), which lists this year\'s displays. For a big one, Yalta Court in Clayton South made Time Out\'s 2026 list and is about 30 minutes away. Kids can fall asleep on the way home.',w:ALL}],
-pb:'Over 32°C (90°F) or a fire ban? Shorten the run and turn back early. The appointment is the fixed point.'},
+pb:'Over 32°C (90°F) or a fire ban? Shorten the run and turn back early. The appointment is the fixed point. Sara too jet-lagged? She sleeps in and meets everyone at yum cha.'},
 {id:'wed-23',sl:['Arvo',"Afternoon. As in, 'carols this arvo'."],d:'Wed 23',t:'City day & carols',s:'A slow start, laneways and Christmas windows, Thai for lunch, a drink floating on the Yarra, then carols at the Music Bowl.',stops:[
 {t:'5:15 am',n:'Run club, Olivers Hill (optional)',b:'Until 6:30. Easy to skip the day after Two Bays.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'10:00 am',n:'Train in from Frankston',b:'No parking hassle on a carols day.',w:DAY},
 {t:'11:00 am',n:'Degraves St + Hosier Lane',b:'Coffee in the laneways and street art.',w:DAY},
 {t:'11:45 am',n:'Myer Christmas windows, Bourke St',b:'A Melbourne tradition, and the kids\' favourite.',w:DAY},
-{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Our pick: proper Thai, the kind that\'s hard to find in the US.',w:DAY,g:['book']},
+{t:'12:30 pm',n:'Thai lunch: Thong Thai or Longrain',b:'Our pick: proper Thai, the kind that\'s hard to find in the US. Mention gluten free when booking, as soy and oyster sauce usually contain wheat.',w:DAY,g:['book']},
 {t:'2:30 pm',n:'Drinks at Arbory Afloat (booked)',b:'The floating bar on the Yarra at Flinders Walk, next to Flinders Street Station. Lemonades for the kids. Leave by 3:30.',w:DAY},
 {t:'3:30 pm',n:'Walk over Princes Bridge to the Music Bowl',b:'About 15 minutes, in plenty of time for 4pm.',w:DAY},
 {t:'4:00 pm',n:'Carols rehearsal, Sidney Myer Music Bowl',b:'Hats, sunscreen, water.',w:DAY},
@@ -369,8 +368,8 @@ pb:'Rain or wind on the river? Arbory Bar & Eatery on the bank is the same crew,
 {t:'Morning',n:'Kids to Elf the Musical with Nanny and Poppy',b:'A big day in the city.',w:['kids','nanny','poppy']},
 {t:'9:00 am',n:'Sally + Sara: strawberry picking for the pav',b:'Rocky Creek Strawberry Farm in Main Ridge (the old Sunny Ridge). Go early, because there\'s little shade in the fields. Hats and water.',w:['sally','sara']},
 {t:'Rest of day',n:'Sally + Sara: free time',b:'Their pick. Red Hill wineries are right there, or a long lunch, or the beach.',w:['sally','sara']},
-{t:'7:30 am',n:'Ben: prawns + butcher run',b:'Collect the cooked prawns and the Christmas meat order. Go early, because Christmas Eve queues are brutal.',w:['ben']},
-{t:'9:30 am',n:'Ben: supermarket run',b:'Ham, bread rolls, salad gear, a pav base and cream (Sally and Sara are picking the strawberries), snags for tonight.',w:['ben']},
+{t:'7:30 am',n:'Ben: prawns + butcher run',b:'Collect the cooked prawns, the Christmas meat order and gluten-free snags. Go early, because Christmas Eve queues are brutal.',w:['ben']},
+{t:'9:30 am',n:'Ben: supermarket run',b:'Ham, bread rolls plus GF ones for Sara, salad gear, a pav base and cream (Sally and Sara are picking the strawberries). Check the pav base is gluten free.',w:['ben']},
 {t:'11:00 am',n:'Ben: drinks + ice',b:'Drinks for two days and bags of ice for the esky.',w:['ben']},
 {t:'Afternoon',n:'Ben: Christmas prep',b:'Prep the salads, wrap presents, clean the BBQ.',w:['ben']},
 {t:'5:30 pm',n:'Everyone home, early BBQ',b:'Aimee home from her last day of work.',w:ALL},
@@ -381,15 +380,17 @@ pb:'Whatever Sally and Sara pick, they need to be home by 6 for the Santa run.'}
 {t:'7:00 am',n:'Christmas morning run club, Olivers Hill',b:'Time TBC. Santa hats encouraged.',w:['ben','sara','aimee','nanny'],g:['run']},
 {t:'7:45 am',n:'Christmas morning swim',b:'Runners can come straight down from Olivers Hill and jump in. Very Australian, and very strange if you\'re from the US.',w:ALL,g:['beach']},
 {t:'12:30 pm',n:'Sara + Sally decorate the pav',b:'Whip the cream, pile it on the bought base, and top it with the strawberries they picked. Do it last so it doesn\'t go soggy.',w:['sara','sally']},
-{t:'1:00 pm',n:'Christmas lunch with the Yoshidas',b:'Family friends join us. Ham, cold prawns, salads (pick them in the salad library below), pavlova.',w:[...ALL,'yoshidas']},
+{t:'1:00 pm',n:'Christmas lunch with the Yoshidas',b:'Family friends join us. Ham, cold prawns, salads (pick them in the salad library below, and watch the gluten flags), pavlova.',w:[...ALL,'yoshidas']},
 {t:'Afternoon',n:'Lazy arvo in the backyard',b:'Sprinkler for the kids, naps for the adults, leftovers on rotation.',w:[...ALL,'yoshidas']},
 {t:'Evening',n:'Christmas movie on the projector',b:'Under the stars, if the mozzies behave.',w:ALL}],
 pb:'Scorcher? Skip the swim at the beach, set up the sprinkler and do an ice-block run.'},
-{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Boxing Day recovery',s:'A proper recovery day. Nothing before lunch, a lazy swim in the arvo, then a farewell barbie and a movie.',stops:[
-{t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties and cold pav. Boxing Day Test on the telly.',w:CORE},
-{t:'2:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
+{id:'sat-26',sl:['Thongs','Flip-flops. Footwear. Not underwear.'],d:'Sat 26',t:'Kangaroos & recovery',s:'Sleep in, then hand-feed kangaroos at Moonlit Sanctuary, 15 minutes away. Home by lunch for a lazy arvo, a swim and a farewell barbie.',stops:[
+{t:'Morning',n:'Sleep in. Leftovers for brekkie.',b:'Christmas ham toasties (GF bread for Sara) and cold pav. Boxing Day Test on the telly.',w:ALL},
+{t:'10:30 am',n:'Moonlit Sanctuary, Pearcedale',b:'Buy a container of roo food at the gate and hand-feed the free-roaming kangaroos and wallabies. Koalas, wombats, dingoes, quokkas and Tasmanian devils too. Check Boxing Day hours and whether the koala encounter needs booking.',w:ALL,g:['roo','book']},
+{t:'1:00 pm',n:'Lunch at home, then a lazy arvo',b:'Naps and leftovers.',w:ALL},
+{t:'4:00 pm',n:'Lazy swim at the beach',b:'Frankston or Mount Martha. Bring the esky.',w:ALL,g:['beach']},
 {t:'6:00 pm',n:'Farewell BBQ + outdoor movie',b:'Last night together.',w:ALL}],
-pb:'Scorcher? Swap the beach for the sprinkler, and push the BBQ later once it cools.'},
+pb:'Scorcher? The animals hide from the heat after midday, so get to Moonlit at opening. Everyone too seedy? Drop it and have a beach day.'},
 {id:'sun-27',sl:['Hooroo','Goodbye, see you later. Come back soon, Sara.'],d:'Sun 27',t:'Farewell',s:'Sara heads home. Flight time to come.',stops:[
 {t:'TBC',n:'Airport run',b:'Ben, Sally and the kids drop Sara off. Allow about 75 minutes to the airport from Frankston on a Sunday, plus international check-in time.',w:['ben','sally','kids','sara']}],
 pb:''}];
@@ -404,7 +405,7 @@ const bulbsOn=(pts)=>pts.map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y}
 const card=(inner,label)=>`<svg class="pc" viewBox="0 0 640 400" role="img" aria-label="${label}"><g clip-path="url(#pc)">${inner}</g></svg>`;
 const plane=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M50 10 L26 44 L46 44 L80 12Z" fill="#dfe7ee"/><rect x="0" y="0" width="128" height="20" rx="10" fill="#fff"/><path d="M0 10 Q0 0 14 0 L14 20 Q0 20 0 10Z" fill="#e8eef3"/>${[24,34,44,54,64,74,84,94].map(w=>`<circle cx="${w}" cy="8" r="2.2" fill="#7fa9c9"/>`).join('')}<path d="M104 2 L122 -26 L132 -26 L126 4Z" fill="#ff4f3a"/><path d="M118 -24 Q124 -40 138 -34 L132 -24Z" fill="#e63b2e"/><circle cx="139" cy="-34" r="4" fill="#fff"/><path d="M116 -24 h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M110 12 L128 22 L136 22 L124 10Z" fill="#dfe7ee"/></g>`;
 const SC={
-'sun-20':card(`<rect width="640" height="400" fill="url(#pDawn)"/><circle cx="470" cy="232" r="150" fill="url(#pGlow)"/><circle cx="470" cy="236" r="46" fill="url(#pSun)"/>
+'mon-21':card(`<rect width="640" height="400" fill="url(#pDawn)"/><circle cx="470" cy="232" r="150" fill="url(#pGlow)"/><circle cx="470" cy="236" r="46" fill="url(#pSun)"/>
 ${gulls([[250,120,1],[290,100,.8]])}
 <path d="M0 150 Q60 138 120 168 Q170 196 214 238 L0 238Z" fill="#4f6e45"/><path d="M118 168 Q168 196 214 238 L160 238 Q136 204 108 180Z" fill="#b5764f"/>
 ${[[26,146],[52,142],[80,148],[104,160]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="10" fill="#fff"/><path d="M${x-2} ${y} L${x+7} ${y-7} L${x+16} ${y}Z" fill="#d9534f"/><rect x="${x+5}" y="${y+4}" width="4" height="4" fill="#ffd25a"/>`).join('')}
@@ -429,7 +430,7 @@ ${roo(426,246,.46)}${roo(486,268,.4,32)}${gum(560,300,.78)}
 ${gum(90,340,.95)}
 <rect x="196" y="330" width="8" height="46" fill="#6b4428"/><circle cx="200" cy="330" r="12" fill="#1e5fb3"/><path d="M193 332 q4 -7 10 -4 l5 -3 l-2 5 q-2 6 -10 4Z" fill="#fff"/>
 ${gulls([[120,90,1],[150,76,.8],[420,110,.9]],'#5a4a6a')}`,'Dawn on the Two Bays trail: a sandy track winds over green hills past gum trees and grazing kangaroos towards a distant lighthouse, with a blue wren trail marker in front'),
-'mon-21':card(`<rect width="640" height="400" fill="url(#pDay)"/><circle cx="90" cy="70" r="28" fill="#fff6c8"/><circle cx="90" cy="70" r="60" fill="#fff6c8" opacity=".22"/><ellipse cx="300" cy="66" rx="54" ry="13" fill="#fff" opacity=".85"/><path d="M0 250 Q160 220 320 240 T640 236 V400 H0Z" fill="#8fbf5a"/><path d="M0 290 Q200 270 400 290 T640 284 V400 H0Z" fill="url(#pGrass)"/>${gum(470,290,1.05)}${gum(600,300,.9)}${gum(240,262,.55,'#6f8f5a','#5d7c4d')}<g transform="translate(476 214)"><ellipse cx="0" cy="22" rx="20" ry="26" fill="#9aa3ab"/><circle cx="0" cy="-8" r="16" fill="#a9b2ba"/><circle cx="-16" cy="-16" r="9" fill="#a9b2ba"/><circle cx="16" cy="-16" r="9" fill="#a9b2ba"/><circle cx="-16" cy="-16" r="5" fill="#e9dfe8"/><circle cx="16" cy="-16" r="5" fill="#e9dfe8"/><ellipse cx="0" cy="-3" rx="6" ry="7" fill="#2b2b2b"/><circle cx="-7" cy="-11" r="2" fill="#111"/><circle cx="7" cy="-11" r="2" fill="#111"/><path d="M-18 10 q-8 6 -4 14 M18 10 q8 6 4 14" stroke="#8a929a" stroke-width="7" stroke-linecap="round" fill="none"/></g>${roo(150,196,.78)}<g transform="translate(150 196) scale(.78)"><g transform="translate(5 -2)"><path d="M53 23 C52 12 58 6 66 8 C71 10 73 16 72 21Z" fill="#e63b2e"/><path d="M60 9 Q47 0 39 12 L43 14 Q49 7 58 13Z" fill="#e63b2e"/><circle cx="39" cy="13" r="4" fill="#fff"/><path d="M51 23 Q62 17 74 21" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>${roo(270,252,.55,32)}${roo(430,236,.62,0,'#a86a3e',true)}${roo(470,286,.38,0,'#b07a4e')}<g transform="translate(76 300)"><rect x="-4" y="0" width="8" height="56" fill="#6b4428"/><rect x="-58" y="-26" width="116" height="30" rx="4" fill="#8a5a34"/><text x="0" y="-6" text-anchor="middle" fill="#fff6c8" font-family="Archivo,sans-serif" font-weight="900" font-size="14">WALLABY WALK</text></g><g transform="translate(250 330)"><rect x="-14" y="0" width="28" height="22" rx="3" fill="#ffc93c"/><ellipse cx="0" cy="0" rx="14" ry="4" fill="#e0a800"/><circle cx="-6" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="-1" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="4" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="8" cy="-3" r="2.2" fill="#8a6a3a"/></g>`,'Moonlit Sanctuary by day: kangaroos and wallabies grazing by the Wallaby Walk sign, one in a Santa hat, a tub of roo food on the grass and a koala up a gum tree'),
+'sat-26':card(`<rect width="640" height="400" fill="url(#pDay)"/><circle cx="90" cy="70" r="28" fill="#fff6c8"/><circle cx="90" cy="70" r="60" fill="#fff6c8" opacity=".22"/><ellipse cx="300" cy="66" rx="54" ry="13" fill="#fff" opacity=".85"/><path d="M0 250 Q160 220 320 240 T640 236 V400 H0Z" fill="#8fbf5a"/><path d="M0 290 Q200 270 400 290 T640 284 V400 H0Z" fill="url(#pGrass)"/>${gum(470,290,1.05)}${gum(600,300,.9)}${gum(240,262,.55,'#6f8f5a','#5d7c4d')}<g transform="translate(476 214)"><ellipse cx="0" cy="22" rx="20" ry="26" fill="#9aa3ab"/><circle cx="0" cy="-8" r="16" fill="#a9b2ba"/><circle cx="-16" cy="-16" r="9" fill="#a9b2ba"/><circle cx="16" cy="-16" r="9" fill="#a9b2ba"/><circle cx="-16" cy="-16" r="5" fill="#e9dfe8"/><circle cx="16" cy="-16" r="5" fill="#e9dfe8"/><ellipse cx="0" cy="-3" rx="6" ry="7" fill="#2b2b2b"/><circle cx="-7" cy="-11" r="2" fill="#111"/><circle cx="7" cy="-11" r="2" fill="#111"/><path d="M-18 10 q-8 6 -4 14 M18 10 q8 6 4 14" stroke="#8a929a" stroke-width="7" stroke-linecap="round" fill="none"/></g>${roo(150,196,.78)}<g transform="translate(150 196) scale(.78)"><g transform="translate(5 -2)"><path d="M53 23 C52 12 58 6 66 8 C71 10 73 16 72 21Z" fill="#e63b2e"/><path d="M60 9 Q47 0 39 12 L43 14 Q49 7 58 13Z" fill="#e63b2e"/><circle cx="39" cy="13" r="4" fill="#fff"/><path d="M51 23 Q62 17 74 21" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>${roo(270,252,.55,32)}${roo(430,236,.62,0,'#a86a3e',true)}${roo(470,286,.38,0,'#b07a4e')}<g transform="translate(76 300)"><rect x="-4" y="0" width="8" height="56" fill="#6b4428"/><rect x="-58" y="-26" width="116" height="30" rx="4" fill="#8a5a34"/><text x="0" y="-6" text-anchor="middle" fill="#fff6c8" font-family="Archivo,sans-serif" font-weight="900" font-size="14">WALLABY WALK</text></g><g transform="translate(250 330)"><rect x="-14" y="0" width="28" height="22" rx="3" fill="#ffc93c"/><ellipse cx="0" cy="0" rx="14" ry="4" fill="#e0a800"/><circle cx="-6" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="-1" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="4" cy="-3" r="2.2" fill="#8a6a3a"/><circle cx="8" cy="-3" r="2.2" fill="#8a6a3a"/></g>`,'Moonlit Sanctuary by day: kangaroos and wallabies grazing by the Wallaby Walk sign, one in a Santa hat, a tub of roo food on the grass and a koala up a gum tree'),
 'wed-23':(()=>{let b='',r=3;const xs=[[0,60,150],[56,48,110],[100,70,190],[166,40,130],[202,56,170],[254,44,120],[460,52,160],[508,64,200],[568,44,140],[608,40,110]];for(const [x,w,h] of xs){b+=`<rect x="${x}" y="${300-h}" width="${w}" height="${h}" fill="#1d2447"/>`;for(let yy=300-h+10;yy<292;yy+=14)for(let xx=x+6;xx<x+w-6;xx+=12){r=(r*9301+49297)%233280;if(r%3)b+=`<rect x="${xx}" y="${yy}" width="5" height="7" fill="#ffd98a" opacity=".85"/>`}}
 let c='';for(let i=0;i<70;i++){r=(r*9301+49297)%233280;const x=10+(r%620);r=(r*9301+49297)%233280;const y=346+(r%50);c+=`<g class="flick" style="animation-delay:${(i%8)*.17}s"><circle cx="${x}" cy="${y}" r="5" fill="#ffd98a" opacity=".25"/><path d="M${x} ${y-4} q2 3 0 5 q-2 -2 0 -5Z" fill="#ffe7a0"/></g>`}
 return card(`<rect width="640" height="400" fill="url(#pDusk)"/>${stars(26,120,3)}${b}
@@ -466,7 +467,7 @@ ${[[-96,176],[96,176],[0,198],[-48,186],[48,186]].map(([x,y],i)=>`<path d="M${x}
 <path d="M392 296 Q414 264 436 296Z" fill="#fffdf7"/>${[[400,284],[410,276],[422,278],[430,286],[414,288]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${i%2?'#d72638':'#7bbf3a'}"/>`).join('')}
 <ellipse cx="490" cy="294" rx="40" ry="8" fill="#1e88e5"/><path d="M462 294 Q464 270 490 268 Q516 270 518 294Z" fill="#e8907a"/><path d="M462 294 Q464 280 490 278 Q516 280 518 294" fill="#c96a4a"/><path d="M472 272 l30 20 M482 268 l28 20 M500 268 l-28 22 M512 274 l-26 18" stroke="#a84a2a" stroke-width="1.5"/><circle cx="490" cy="270" r="2.5" fill="#d72638"/>
 <g transform="translate(110 340)"><rect x="-10" y="6" width="20" height="8" rx="3" fill="#2a7048"/><g fill="none" stroke="#8fd3f4" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M0 6 Q-30 -30 -60 10"/><path d="M0 6 Q-10 -40 -24 0"/><path d="M0 6 Q14 -40 30 2"/><path d="M0 6 Q34 -28 64 12"/></g><circle cx="-60" cy="12" r="2.5" fill="#bfe8fb"/><circle cx="-24" cy="2" r="2.5" fill="#bfe8fb"/><circle cx="30" cy="4" r="2.5" fill="#bfe8fb"/><circle cx="64" cy="14" r="2.5" fill="#bfe8fb"/><circle cx="-44" cy="-14" r="2.5" fill="#bfe8fb"/><circle cx="48" cy="-10" r="2.5" fill="#bfe8fb"/></g>`,'An Aussie backyard on Christmas Day: a Hills Hoist clothesline wearing tinsel and a Santa hat, a table with pavlova and a glazed Christmas ham, and a sprinkler on the lawn'),
-'sat-26':card(`<rect width="640" height="400" fill="url(#pNight)"/>${stars(40,180,5)}<circle cx="110" cy="70" r="24" fill="#fff6c8"/>
+'sun-20':card(`<rect width="640" height="400" fill="url(#pNight)"/>${stars(40,180,5)}<circle cx="110" cy="70" r="24" fill="#fff6c8"/>
 ${gum(520,330,1.5,'#183b29','#12301f','#4a5466')}${gum(120,360,1.2,'#1c4530','#163a28','#4a5466')}
 <g transform="translate(470 168)"><ellipse cx="0" cy="20" rx="26" ry="30" fill="#9aa3ab"/><circle cx="0" cy="-14" r="20" fill="#a9b2ba"/><circle cx="-20" cy="-24" r="11" fill="#a9b2ba"/><circle cx="20" cy="-24" r="11" fill="#a9b2ba"/><circle cx="-20" cy="-24" r="6" fill="#e9dfe8"/><circle cx="20" cy="-24" r="6" fill="#e9dfe8"/><ellipse cx="0" cy="-8" rx="7" ry="9" fill="#2b2b2b"/><path d="M-11 -18 q4 3 8 0 M3 -18 q4 3 8 0" stroke="#2b2b2b" stroke-width="2" fill="none"/><path d="M-6 -30 Q-2 -54 18 -50 Q24 -46 20 -40 L14 -32Z" fill="#e63b2e"/><circle cx="21" cy="-40" r="4" fill="#fff"/><path d="M-10 -30 Q4 -36 16 -32" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 10 q14 0 22 -8" stroke="#9aa3ab" stroke-width="9" stroke-linecap="round" fill="none"/></g>
 <text x="508" y="132" fill="#fff" font-family="Archivo,sans-serif" font-weight="900" font-size="16" opacity=".85">z</text><text x="522" y="114" fill="#fff" font-family="Archivo,sans-serif" font-weight="900" font-size="22" opacity=".7">z</text>
@@ -474,7 +475,7 @@ ${gum(520,330,1.5,'#183b29','#12301f','#4a5466')}${gum(120,360,1.2,'#1c4530','#1
 <rect y="330" width="640" height="70" fill="#1a3324"/>
 <circle cx="330" cy="330" r="190" fill="url(#pWarm)"/>
 ${roo(250,240,.62,0,'#b06a3e')}${roo(392,272,.45,30,'#a56238',true)}
-<g transform="translate(320 312)"><path d="M-2 -34 q2 -10 4 0" stroke="#3a2a1a" stroke-width="2" fill="none"/><rect x="-12" y="-30" width="24" height="6" rx="2" fill="#3a2a1a"/><rect x="-10" y="-24" width="20" height="30" rx="4" fill="#ffe08a"/><path d="M-10 -14 h20 M-10 -4 h20 M0 -24 v30" stroke="#3a2a1a" stroke-width="2"/><rect x="-12" y="6" width="24" height="5" rx="2" fill="#3a2a1a"/></g>`,'Boxing Day recovery: a sleepy koala in a Santa hat dozing in a gum tree, with kangaroos lounging in the glow of a lantern'),
+<g transform="translate(320 312)"><path d="M-2 -34 q2 -10 4 0" stroke="#3a2a1a" stroke-width="2" fill="none"/><rect x="-12" y="-30" width="24" height="6" rx="2" fill="#3a2a1a"/><rect x="-10" y="-24" width="20" height="30" rx="4" fill="#ffe08a"/><path d="M-10 -14 h20 M-10 -4 h20 M0 -24 v30" stroke="#3a2a1a" stroke-width="2"/><rect x="-12" y="6" width="24" height="5" rx="2" fill="#3a2a1a"/></g>`,'The night before Sara lands: a sleepy koala in a Santa hat dozing in a gum tree, with kangaroos lounging in the glow of a lantern'),
 'sun-27':card(`<rect width="640" height="400" fill="url(#pDawn)"/><circle cx="460" cy="250" r="150" fill="url(#pGlow)"/><circle cx="460" cy="254" r="44" fill="url(#pSun)"/>
 ${plane(70,150,14,.9)}<g transform="translate(70 150) rotate(14)"><path d="M126 14 L150 18" stroke="#5a4a6a" stroke-width="2"/><rect x="150" y="2" width="190" height="34" rx="4" fill="#ffc93c"/><path d="M340 2 l16 17 l-16 17Z" fill="#ffc93c"/><text x="245" y="26" text-anchor="middle" fill="#0b2233" font-family="Archivo,sans-serif" font-weight="900" font-size="18">HOOROO, SARA!</text></g>
 ${gulls([[300,160,1],[330,146,.8]],'#5a4a6a')}
@@ -486,13 +487,13 @@ ${[0,1,2,3,4,5].map(i=>`<ellipse cx="${340+i*34}" cy="${372-i*6+(i%2)*6}" rx="5"
 };
 
 const SL={
-'sun-20':[['Snag','A sausage. Best served on one slice of white bread with fried onions and tomato sauce.'],['Parma','Chicken parmigiana: schnitzel, napoli sauce, ham, melted cheese and chips. Every pub has one. Up in Sydney they call it a parmy.'],["She'll be right","It'll all work out fine. Roughly the national motto."]],
+'sun-20':[['Chocolate crackle','Puffed rice, cocoa, icing sugar and Copha set in patty cases. Every Aussie kid\'s party food.'],['Fairy bread','White bread, butter and hundreds and thousands, cut into triangles. Also compulsory at kids\' parties.'],['Hundreds and thousands','Rainbow sprinkles. Americans call them nonpareils, or just sprinkles.']],
 'tue-22':[['Hard yakka','Hard work. Like 14 km of trail before breakfast.'],['Chockers','Absolutely packed. See: Gold Leaf at 12:30.'],['Rack off','Go away. Usually said to the seagulls going for your dumplings.']],
-'mon-21':[['Joey','A baby kangaroo, or any baby marsupial. Keep an eye on the pouches at Moonlit.'],['Stickybeak','A nosy person. Every wallaby at Moonlit turns stickybeak the moment you open the roo food.'],['Fair dinkum','Genuine, the real deal. As in: "Fair dinkum, a kangaroo just ate out of my hand."']],
+'mon-21':[['Snag','A sausage. Best served on one slice of white bread with fried onions and tomato sauce.'],['Parma','Chicken parmigiana: schnitzel, napoli sauce, ham, melted cheese and chips. Every pub has one. Up in Sydney they call it a parmy.'],["She'll be right","It'll all work out fine. Roughly the national motto."]],
 'wed-23':[['Hook turn',"A Melbourne-only road rule: to turn right in the city, you wait in the LEFT lane so the trams can pass. Locals hate it too."],['Arvo',"Afternoon. As in, 'carols this arvo'."],['Maccas',"McDonald's. Every Aussie kid's road-trip reward."]],
 'thu-24':[['Pav',"Pavlova: meringue, cream and fruit. Australia and NZ both claim it, so don't bring it up."],['Prezzies','Presents. Australians shorten everything and add -ie or -o.'],['Flat out like a lizard drinking','Extremely busy. See: Ben on Christmas Eve.']],
 'fri-25':[['Chrissy',"Christmas. 'Merry Chrissy!' is a perfectly normal greeting here."],['Sanger','A sandwich. Christmas leftovers are mostly ham sangers by 4pm.'],['Budgie smugglers','Tight men\'s swimming briefs. You will see some at the beach. Sorry.']],
-'sat-26':[['Seedy','Hungover and fragile. The standard Boxing Day condition.'],['Sook','A whinger or crybaby. Usually a tired kid on Boxing Day.'],['Daggy','Uncool, but in an endearing way. Christmas jumpers, socks with thongs.']],
+'sat-26':[['Joey','A baby kangaroo, or any baby marsupial. Keep an eye on the pouches at Moonlit.'],['Stickybeak','A nosy person. Every wallaby at Moonlit turns stickybeak the moment you open the roo food.'],['Seedy','Hungover and fragile. The standard Boxing Day condition.']],
 'sun-27':[['Hooroo','Goodbye, see you later.'],['Ta','Thanks. One syllable, very efficient.'],['Too easy','No problem at all. Come back any time, Sara.']]};
 const TAG={roo:'Kangaroos',run:'Run club',book:'Book ahead',beach:'Beach'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,12 +532,13 @@ const sgrid=document.getElementById('sgrid');
 sgrid.innerHTML=SAL.map(x=>{const gl=x.g?(x.g[0]==='yes'?'Contains gluten':'Check for gluten'):'Gluten free';return `<article class="sal"><h3>${esc(x.n)}</h3><p class="desc">${esc(x.d)}</p><p class="meta">Serves ${esc(x.s)} · <span class="g-${x.g?x.g[0]:'no'}">${gl}</span></p>${x.g?`<p class="gnote">${esc(x.g[1])}</p>`:''}<details><summary>Show recipe</summary><h4>Ingredients</h4><ul>${x.i.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h4>Method</h4><ol>${x.m.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${x.note?`<p class="rnote">${esc(x.note)}</p>`:''}</details><p class="src">Based on <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.src)}</a> · ${esc(x.r)}</p></article>`}).join('');
 
 const C=[
-['moonlit','Moonlit Sanctuary','Mon 21, about 10:45am. Check if the 11:30 koala encounter needs booking.'],
+['edcastle','Edinburgh Castle table','Mon 21, about 12:30pm. (03) 9386 7580. Mention gluten free.'],
+['moonlit','Moonlit Sanctuary','Sat 26, about 10:30am. Check Boxing Day hours and whether the koala encounter needs booking.'],
 ['thai','Thai lunch table','Wed 23, 12:30pm. Thong Thai or Longrain.'],
 ['meat','Christmas prawns + meat order','Pre-order cooked prawns and meat for Ben\'s 7:30am Christmas Eve pickup.'],
 ['shuttle','Two Bays kid cover','Tue 22, 5:15–8:30am. Someone needs to be home with the kids while the runners are out.'],
 ['sara24','Sally + Sara\'s day','Thu 24. Their pick, back by 6 for the Santa run.'],
-['flight','Sara\'s flight home','Sun 27. Get the time to plan the airport run.']];
+['flight','Sara\'s flight home','Sun 27. Get the time, and check the visa issue hasn\'t changed the return booking.']];
 const ck=document.getElementById('checks');let saved={};
 try{saved=JSON.parse(localStorage.getItem('sara-xmas-checks')||'{}')}catch(e){}
 ck.innerHTML=C.map(([k,n,d])=>`<li><label><input type="checkbox" id="c-${k}" data-k="${k}"${saved[k]?' checked':''}><span><b>${n}</b><small>${d}</small></span></label></li>`).join('');
@@ -546,8 +548,8 @@ ck.addEventListener('change',e=>{saved[e.target.dataset.k]=e.target.checked;try{
 prog();
 
 document.getElementById('roos').innerHTML=[
-['Mon 21 · Moonlit Sanctuary','Free-roaming and hand-fed. Guaranteed.',100],
-['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. A sunrise start is prime roo time.',70]
+['Tue 22 · Greens Bush, on the run','Wild eastern greys in open grassland. A sunrise start is prime roo time.',70],
+['Sat 26 · Moonlit Sanctuary','Free-roaming and hand-fed. Guaranteed.',100]
 ].map(([a,b,p])=>`<div class="rw"><b>${a}</b><span style="opacity:.8;font-size:15px">${b}</span><div class="meter" role="img" aria-label="Chance ${p} percent"><div style="width:${p}%"></div></div></div>`).join('');
 
 document.getElementById('tips').innerHTML=[
